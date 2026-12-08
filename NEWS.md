@@ -30,6 +30,7 @@ The CDM documentation columns in the v5.3, v5.4, and v5.5 threshold files have b
 ### Bugfixes
 
 - `executeDqChecks` now stops with a clear error before running any check when the selected options leave no checks to run (e.g. when `tablesToExclude` excludes every table a requested check runs on). Previously it ran the checks and then failed with the cryptic error `replacement has 1 row, data has 0`
+- `plausibleUnitConceptIds` no longer accepts units that cannot express the measurand: picogram for MCHC [Mass/volume] (3009744), international unit per liter for Urate [Mass/volume] (3037556), and international unit per liter and millimole per mole for Hemoglobin A1c [Mass/volume] (3034639). Micromole per liter is now accepted for Urate [Mass/volume] (#725)
 
 # DataQualityDashboard 2.8.9 <small class="text-muted">2026-05-17</small>
 This release contains fixes to testthat to comply with CRAN policies.
