@@ -111,3 +111,35 @@ test_that("evaluateThresholds handles non-missing table/field errors correctly",
   expect_equal(result$isError, 1)
   expect_equal(result$failed, 0)
 })
+
+test_that("evaluateThresholds uses the matching row when a concept has rows with and without a unit", {
+  tableChecks <- data.frame()
+  fieldChecks <- data.frame()
+  conceptChecks <- data.frame(
+    cdmTableName = "MEASUREMENT",
+    cdmFieldName = "MEASUREMENT_CONCEPT_ID",
+    conceptId = c(37392176, 37392176),
+    unitConceptId = c(NA, 8840),
+    plausibleUnitConceptIdsThreshold = c(5, 10),
+    plausibleUnitConceptIdsNotes = c("no unit", "mg/dL"),
+    stringsAsFactors = FALSE
+  )
+
+  checkResults <- data.frame(
+    checkName = "plausibleUnitConceptIds",
+    cdmTableName = "MEASUREMENT",
+    cdmFieldName = "MEASUREMENT_CONCEPT_ID",
+    checkLevel = "CONCEPT",
+    conceptId = 37392176,
+    unitConceptId = c(NA, 8840),
+    error = NA,
+    numViolatedRows = 7,
+    pctViolatedRows = 0.07,
+    stringsAsFactors = FALSE
+  )
+
+  result <- DataQualityDashboard:::.evaluateThresholds(checkResults, tableChecks, fieldChecks, conceptChecks)
+  expect_equal(result$thresholdValue, c(5, 10))
+  expect_equal(result$notesValue, c("no unit", "mg/dL"))
+  expect_equal(result$failed, c(1, 0))
+})

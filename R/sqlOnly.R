@@ -242,7 +242,8 @@
         thresholdFilter <- sprintf(
           "conceptChecks$%s[conceptChecks$cdmTableName == '%s' &
                                   conceptChecks$cdmFieldName == '%s' &
-                                  conceptChecks$conceptId == '%s']",
+                                  conceptChecks$conceptId == '%s' &
+                                  is.na(conceptChecks$unitConceptId)]",
           thresholdField,
           cdmTableName,
           cdmFieldName,
@@ -253,7 +254,8 @@
         thresholdFilter <- sprintf(
           "conceptChecks$%s[conceptChecks$cdmTableName == '%s' &
                                   conceptChecks$cdmFieldName == '%s' &
-                                  conceptChecks$conceptId == %s]",
+                                  conceptChecks$conceptId == %s &
+                                  is.na(conceptChecks$unitConceptId)]",
           thresholdField,
           cdmTableName,
           cdmFieldName,
@@ -264,6 +266,7 @@
           "conceptChecks$%s[conceptChecks$cdmTableName == '%s' &
                                   conceptChecks$cdmFieldName == '%s' &
                                   conceptChecks$conceptId == %s &
+                                  !is.na(conceptChecks$unitConceptId) &
                                   conceptChecks$unitConceptId == '%s']",
           thresholdField,
           cdmTableName,
