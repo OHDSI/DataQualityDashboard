@@ -30,6 +30,7 @@ The CDM documentation columns in the v5.3, v5.4, and v5.5 threshold files have b
 ### Bugfixes
 
 - `executeDqChecks` now stops with a clear error before running any check when the selected options leave no checks to run (e.g. when `tablesToExclude` excludes every table a requested check runs on). Previously it ran the checks and then failed with the cryptic error `replacement has 1 row, data has 0`
+- A concept level threshold file that has rows with and without a `unitConceptId` for the same concept no longer stops the run after all checks have executed (`replacement has 2 rows, data has 1`). Each concept check now reads the threshold and notes of its own row, in `executeDqChecks`, `reEvaluateThresholds` and `sqlOnly` mode
 
 # DataQualityDashboard 2.8.9 <small class="text-muted">2026-05-17</small>
 This release contains fixes to testthat to comply with CRAN policies.
