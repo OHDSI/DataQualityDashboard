@@ -85,8 +85,7 @@
           thresholdFilter <- sprintf(
             "conceptChecks$%s[conceptChecks$cdmTableName == '%s' &
                                   conceptChecks$cdmFieldName == '%s' &
-                                  conceptChecks$conceptId == '%s' &
-                                  is.na(conceptChecks$unitConceptId)]",
+                                  conceptChecks$conceptId == '%s']",
             thresholdField,
             checkResults[i, ]$cdmTableName,
             checkResults[i, ]$cdmFieldName,
@@ -95,8 +94,7 @@
           notesFilter <- sprintf(
             "conceptChecks$%s[conceptChecks$cdmTableName == '%s' &
                                   conceptChecks$cdmFieldName == '%s' &
-                                  conceptChecks$conceptId == '%s' &
-                                  is.na(conceptChecks$unitConceptId)]",
+                                  conceptChecks$conceptId == '%s']",
             notesField,
             checkResults[i, ]$cdmTableName,
             checkResults[i, ]$cdmFieldName,
@@ -107,8 +105,7 @@
           thresholdFilter <- sprintf(
             "conceptChecks$%s[conceptChecks$cdmTableName == '%s' &
                                   conceptChecks$cdmFieldName == '%s' &
-                                  conceptChecks$conceptId == %s &
-                                  is.na(conceptChecks$unitConceptId)]",
+                                  conceptChecks$conceptId == %s]",
             thresholdField,
             checkResults[i, ]$cdmTableName,
             checkResults[i, ]$cdmFieldName,
@@ -117,8 +114,7 @@
           notesFilter <- sprintf(
             "conceptChecks$%s[conceptChecks$cdmTableName == '%s' &
                                   conceptChecks$cdmFieldName == '%s' &
-                                  conceptChecks$conceptId == %s &
-                                  is.na(conceptChecks$unitConceptId)]",
+                                  conceptChecks$conceptId == %s]",
             notesField,
             checkResults[i, ]$cdmTableName,
             checkResults[i, ]$cdmFieldName,
@@ -129,7 +125,6 @@
             "conceptChecks$%s[conceptChecks$cdmTableName == '%s' &
                                   conceptChecks$cdmFieldName == '%s' &
                                   conceptChecks$conceptId == %s &
-                                  !is.na(conceptChecks$unitConceptId) &
                                   conceptChecks$unitConceptId == '%s']",
             thresholdField,
             checkResults[i, ]$cdmTableName,
@@ -141,7 +136,6 @@
             "conceptChecks$%s[conceptChecks$cdmTableName == '%s' &
                                   conceptChecks$cdmFieldName == '%s' &
                                   conceptChecks$conceptId == %s &
-                                  !is.na(conceptChecks$unitConceptId) &
                                   conceptChecks$unitConceptId == '%s']",
             notesField,
             checkResults[i, ]$cdmTableName,

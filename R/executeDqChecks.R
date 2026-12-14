@@ -224,6 +224,7 @@ executeDqChecks <- function(connectionDetails,
     checkThresholdLoc = conceptCheckThresholdLoc,
     defaultLoc = "OMOP_CDM_Concept_Level.csv"
   )
+  .stopIfDuplicateConcepts(conceptChecks)
   # ensure we use only checks that are intended to be run -----------------------------------------
 
   if (length(tablesToExclude) > 0) {
