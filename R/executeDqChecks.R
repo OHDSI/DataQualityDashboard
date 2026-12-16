@@ -34,19 +34,14 @@
 #' @param writeTableName            The name of the results table. Defaults to `dqdashboard_results`.  Used when sqlOnly or writeToTable is True.
 #' @param writeToCsv                Boolean to indicate if the check results will be written to a csv file. Default is FALSE
 #' @param csvFile                   (OPTIONAL) CSV file to write results
-#' @param checkLevels               Choose which DQ check levels to execute. Default is all 3 (TABLE, FIELD, CONCEPT)
-#' @param checkSeverity             Choose which DQ check severity levels to execute. Default is all 3 (fatal, convention, characterization)
-#' @param checkNames                (OPTIONAL) Choose which check names to execute. Names can be found in inst/csv/OMOP_CDM_Check_Descriptions.csv. Note that "cdmTable", "cdmField" and "measureValueCompleteness" are always executed.
+#' @param checkConfig               A DQ check configuration created by
+#'                                  \code{\link{createDqCheckConfig}()}.
 #' @param cohortDefinitionId        The cohort definition id for the cohort you wish to run the DQD on. The package assumes a standard OHDSI cohort table
 #'                                  with the fields cohort_definition_id and subject_id.
 #' @param cohortDatabaseSchema      The schema where the cohort table is located.
 #' @param cohortTableName           The name of the cohort table. Defaults to `cohort`.
-#' @param tablesToExclude           (OPTIONAL) Choose which CDM tables to exclude from the execution. By default the vocabulary tables are excluded, including the
-#'                                  CONCEPT_METADATA, CONCEPT_RELATIONSHIP_METADATA, and PACK_CONTENT tables added in CDM v5.5.
-#' @param cdmVersion                The CDM version to target for the data source. Options are "5.3", "5.4", or "5.5". By default, "5.3" is used.
-#' @param tableCheckThresholdLoc    The location of the threshold file for evaluating the table checks. If not specified the default thresholds will be applied.
-#' @param fieldCheckThresholdLoc    The location of the threshold file for evaluating the field checks. If not specified the default thresholds will be applied.
-#' @param conceptCheckThresholdLoc  The location of the threshold file for evaluating the concept checks. If not specified the default thresholds will be applied.
+#' @param ...                       Deprecated check configuration arguments passed
+#'                                  to \code{\link{createDqCheckConfig}()}.
 #'
 #' @return A list object of results
 #'
@@ -61,43 +56,44 @@
 #'
 #' @export
 #'
-executeDqChecks <- function(connectionDetails,
-                            cdmDatabaseSchema,
-                            resultsDatabaseSchema,
-                            vocabDatabaseSchema = cdmDatabaseSchema,
-                            cdmSourceName,
-                            numThreads = 1,
-                            sqlOnly = FALSE,
-                            sqlOnlyUnionCount = 1,
-                            sqlOnlyIncrementalInsert = FALSE,
-                            outputFolder,
-                            outputFile = "",
-                            verboseMode = FALSE,
-                            writeToTable = TRUE,
-                            writeTableName = "dqdashboard_results",
-                            writeToCsv = FALSE,
-                            csvFile = "",
-                            checkLevels = c("TABLE", "FIELD", "CONCEPT"),
-                            checkNames = c(),
-                            checkSeverity = c("fatal", "convention", "characterization"),
-                            cohortDefinitionId = c(),
-                            cohortDatabaseSchema = resultsDatabaseSchema,
-                            cohortTableName = "cohort",
-                            tablesToExclude = c(
-                              "CONCEPT", "VOCABULARY", "CONCEPT_ANCESTOR", "CONCEPT_RELATIONSHIP", "CONCEPT_CLASS", "CONCEPT_SYNONYM", "RELATIONSHIP", "DOMAIN", "DRUG_STRENGTH",
-                              "PACK_CONTENT", "CONCEPT_METADATA", "CONCEPT_RELATIONSHIP_METADATA"
-                            ),
-                            cdmVersion = "5.3",
-                            tableCheckThresholdLoc = "default",
-                            fieldCheckThresholdLoc = "default",
-                            conceptCheckThresholdLoc = "default") {
+executeDqChecks <- function(
+  connectionDetails,
+  cdmDatabaseSchema,
+  resultsDatabaseSchema,
+  vocabDatabaseSchema = cdmDatabaseSchema,
+  cdmSourceName,
+  numThreads = 1,
+  sqlOnly = FALSE,
+  sqlOnlyUnionCount = 1,
+  sqlOnlyIncrementalInsert = FALSE,
+  outputFolder,
+  outputFile = "",
+  verboseMode = FALSE,
+  writeToTable = TRUE,
+  writeTableName = "dqdashboard_results",
+  writeToCsv = FALSE,
+  csvFile = "",
+  checkConfig = createDqCheckConfig(),
+  cohortDefinitionId = c(),
+  cohortDatabaseSchema = resultsDatabaseSchema,
+  cohortTableName = "cohort",
+  ...) {
   # Check input -------------------------------------------------------------------------------------------------------------------
-  if (!any(class(connectionDetails) %in% c("connectionDetails", "ConnectionDetails"))) {
-    stop("connectionDetails must be an object of class 'connectionDetails' or 'ConnectionDetails'.")
+  legacyCheckConfig <- list(...)
+  if (length(legacyCheckConfig) > 0) {
+    if (!missing(checkConfig)) {
+      stop(
+        "Use either checkConfig or the legacy check configuration arguments, not both.",
+        call. = FALSE
+      )
+    }
+    checkConfig <- do.call(createDqCheckConfig, legacyCheckConfig)
+  } else {
+    checkConfig <- do.call(createDqCheckConfig, unclass(checkConfig))
   }
 
-  if (!str_detect(cdmVersion, regex(acceptedCdmRegex))) {
-    stop("cdmVersion must contain a version of the form '5.X' where X is an integer between 3 and 5 inclusive.")
+  if (!any(class(connectionDetails) %in% c("connectionDetails", "ConnectionDetails"))) {
+    stop("connectionDetails must be an object of class 'connectionDetails' or 'ConnectionDetails'.")
   }
 
   if (sqlOnlyIncrementalInsert == TRUE && sqlOnly == FALSE) {
@@ -106,28 +102,20 @@ executeDqChecks <- function(connectionDetails,
 
   stopifnot(is.character(cdmDatabaseSchema), is.character(resultsDatabaseSchema), is.numeric(numThreads))
   stopifnot(is.character(cdmSourceName), is.logical(sqlOnly), is.character(outputFolder), is.logical(verboseMode))
-  stopifnot(is.logical(writeToTable), is.character(checkLevels))
+  stopifnot(is.logical(writeToTable))
   stopifnot(is.numeric(sqlOnlyUnionCount) && sqlOnlyUnionCount > 0)
   stopifnot(is.logical(sqlOnlyIncrementalInsert))
   stopifnot(is.character(cohortDatabaseSchema), is.character(cohortTableName))
 
-  if (!all(checkLevels %in% c("TABLE", "FIELD", "CONCEPT"))) {
-    stop('checkLevels argument must be a subset of c("TABLE", "FIELD", "CONCEPT").
-         You passed in ', paste(checkLevels, collapse = ", "))
-  }
-
-  if (!all(checkSeverity %in% c("fatal", "convention", "characterization"))) {
-    stop('checkSeverity argument must be a subset of c("fatal", "convention", "characterization").
-         You passed in ', paste(checkSeverity, collapse = ", "))
-  }
-
-  stopifnot(
-    is.null(checkNames) | is.character(checkNames),
-    is.character(checkSeverity),
-    is.null(tablesToExclude) | is.character(tablesToExclude)
-  )
-  stopifnot(is.character(cdmVersion))
-
+  checkLevels <- checkConfig$checkLevels
+  checkSeverity <- checkConfig$checkSeverity
+  checkNames <- checkConfig$checkNames
+  tablesToExclude <- checkConfig$tablesToExclude
+  checkDescriptionLoc <- checkConfig$checkDescriptionLoc
+  tableCheckThresholdLoc <- checkConfig$tableCheckThresholdLoc
+  fieldCheckThresholdLoc <- checkConfig$fieldCheckThresholdLoc
+  conceptCheckThresholdLoc <- checkConfig$conceptCheckThresholdLoc
+  cdmVersion <- checkConfig$cdmVersion
 
   # temporary patch to work around vroom 1.6.4 bug
   readr::local_edition(1)
@@ -188,7 +176,6 @@ executeDqChecks <- function(connectionDetails,
     ))
   }
 
-
   logger <- ParallelLogger::createLogger(
     name = "DqDashboard",
     threshold = "INFO",
@@ -200,13 +187,17 @@ executeDqChecks <- function(connectionDetails,
   # load Threshold CSVs ----------------------------------------------------------------------------------------
 
   startTime <- Sys.time()
+  
 
-  checkDescriptionsDf <- read_csv(
-    file = system.file(
+  if (checkDescriptionLoc == "default") {
+    checkDescriptionLoc <- system.file(
       "csv",
       "OMOP_CDM_Check_Descriptions.csv",
       package = "DataQualityDashboard"
     )
+  }
+  checkDescriptionsDf <- read_csv(
+    file = checkDescriptionLoc
   )
   checkDescriptionsDf <- as.data.frame(checkDescriptionsDf)
 
