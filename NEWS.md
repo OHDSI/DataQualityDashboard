@@ -1,5 +1,9 @@
 # DataQualityDashboard (unreleased)
-This release adds support for OMOP CDM v5.5, consolidates the concept level threshold and check description files, and refreshes the CDM documentation columns in the threshold files.
+This release adds support for OMOP CDM v5.5, drops support for OMOP CDM v5.2, consolidates the concept level threshold files, and refreshes the CDM documentation columns in the threshold files.
+
+### Removed CDM v5.2 support
+
+**`cdmVersion = "5.2"` is no longer accepted, and the `OMOP_CDMv5.2_Table_Level.csv`, `OMOP_CDMv5.2_Field_Level.csv`, and `OMOP_CDMv5.2_Check_Descriptions.csv` files have been removed.** CDM v5.2 is no longer published in the [CommonDataModel](https://github.com/OHDSI/CommonDataModel) repository, so its threshold files could not be kept in step with the specification, and the package was never tested against it. Sites still on v5.2 should either remain on an earlier release of this package or pass their own threshold files via `tableCheckThresholdLoc` and `fieldCheckThresholdLoc`.
 
 ### CDM v5.5 support
 
@@ -9,11 +13,19 @@ Note that `observation.value_as_date` records an observation *value* rather than
 
 ### Refreshed CDM documentation columns
 
-The table/field `userGuidance` and `etlConventions` columns in the v5.3 and v5.4 threshold files have been updated to match the current [CommonDataModel](https://github.com/OHDSI/CommonDataModel) specification.
+The CDM documentation columns in the v5.3, v5.4, and v5.5 threshold files have been updated to match the current [CommonDataModel](https://github.com/OHDSI/CommonDataModel) specification: `userGuidance` and `etlConventions` in both the table and field level files, plus `tableDescription` in the table level files. These columns are documentation only and do not affect which checks run or how they are evaluated.
 
-### Consolidated concept level threshold file
+### Concept level threshold files
 
-The v5.2, v5.3, and v5.4 concept level threshold files have been replaced by a single file, `OMOP_CDM_Concept_Level.csv`. Concept level thresholds do not vary by CDM version, and the three files had drifted apart unintentionally. In addition, the concept-level file has been cleaned up, removing columns for the following unused concept-level checks: plausibleValueLow, plausibleValueHigh, validPrevalenceLow, validPrevalenceHigh and isTemporallyConstant.
+**The per-version concept level threshold files have been replaced by a single file, `OMOP_CDM_Concept_Level.csv`.** Concept level thresholds do not vary by CDM version, and the three files had drifted apart unintentionally. If you pass `conceptCheckThresholdLoc` you are unaffected; if you rely on the default file, note the following changes:
+
+- v5.4 results are unchanged; the consolidated file is identical to the previous v5.4 file
+- For v5.3, unit concepts 8784 and 8785 have been removed from `plausibleUnitConceptIds` for concept 3019550 (Sodium [Moles/volume] in Serum or Plasma). These are cell count units and are not plausible for a molar concentration measurement; they had been added to the v5.3 file in error and were never present in the v5.4 file
+
+### Bugfixes
+
+- `executeDqChecks` now stops with a clear error before running any check when the selected options leave no checks to run (e.g. when `tablesToExclude` excludes every table a requested check runs on). Previously it ran the checks and then failed with the cryptic error `replacement has 1 row, data has 0`
+- `executeDqChecks` and `reEvaluateThresholds` now stop at the start with a clear error when the concept level threshold file has more than one row for the same `cdmTableName`, `cdmFieldName` and `conceptId`. Previously such a file could stop `executeDqChecks` after all checks had executed, with the error `replacement has 2 rows, data has 1`. The concept level files of earlier releases, such as 2.9.1, have unit-specific rows for 4 OBSERVATION concepts that only removed checks use. Delete those rows from a custom file that is based on them
 
 # DataQualityDashboard 2.8.9 <small class="text-muted">2026-05-17</small>
 This release contains fixes to testthat to comply with CRAN policies.

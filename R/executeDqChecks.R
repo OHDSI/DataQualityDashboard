@@ -43,7 +43,7 @@
 #' @param cohortTableName           The name of the cohort table. Defaults to `cohort`.
 #' @param tablesToExclude           (OPTIONAL) Choose which CDM tables to exclude from the execution. By default the vocabulary tables are excluded, including the
 #'                                  CONCEPT_METADATA, CONCEPT_RELATIONSHIP_METADATA, and PACK_CONTENT tables added in CDM v5.5.
-#' @param cdmVersion                The CDM version to target for the data source. Options are "5.2", "5.3", "5.4", or "5.5". By default, "5.3" is used.
+#' @param cdmVersion                The CDM version to target for the data source. Options are "5.3", "5.4", or "5.5". By default, "5.3" is used.
 #' @param tableCheckThresholdLoc    The location of the threshold file for evaluating the table checks. If not specified the default thresholds will be applied.
 #' @param fieldCheckThresholdLoc    The location of the threshold file for evaluating the field checks. If not specified the default thresholds will be applied.
 #' @param conceptCheckThresholdLoc  The location of the threshold file for evaluating the concept checks. If not specified the default thresholds will be applied.
@@ -84,7 +84,7 @@ executeDqChecks <- function(connectionDetails,
                             cohortDatabaseSchema = resultsDatabaseSchema,
                             cohortTableName = "cohort",
                             tablesToExclude = c(
-                              "CONCEPT", "VOCABULARY", "CONCEPT_ANCESTOR", "CONCEPT_RELATIONSHIP", "CONCEPT_CLASS", "CONCEPT_SYNONYM", "RELATIONSHIP", "DOMAIN",
+                              "CONCEPT", "VOCABULARY", "CONCEPT_ANCESTOR", "CONCEPT_RELATIONSHIP", "CONCEPT_CLASS", "CONCEPT_SYNONYM", "RELATIONSHIP", "DOMAIN", "DRUG_STRENGTH",
                               "PACK_CONTENT", "CONCEPT_METADATA", "CONCEPT_RELATIONSHIP_METADATA"
                             ),
                             cdmVersion = "5.3",
@@ -97,7 +97,7 @@ executeDqChecks <- function(connectionDetails,
   }
 
   if (!str_detect(cdmVersion, regex(acceptedCdmRegex))) {
-    stop("cdmVersion must contain a version of the form '5.X' where X is an integer between 2 and 5 inclusive.")
+    stop("cdmVersion must contain a version of the form '5.X' where X is an integer between 3 and 5 inclusive.")
   }
 
   if (sqlOnlyIncrementalInsert == TRUE && sqlOnly == FALSE) {
@@ -224,6 +224,7 @@ executeDqChecks <- function(connectionDetails,
     checkThresholdLoc = conceptCheckThresholdLoc,
     defaultLoc = "OMOP_CDM_Concept_Level.csv"
   )
+  .stopIfDuplicateConcepts(conceptChecks)
   # ensure we use only checks that are intended to be run -----------------------------------------
 
   if (length(tablesToExclude) > 0) {
@@ -244,7 +245,17 @@ executeDqChecks <- function(connectionDetails,
     TRUE ~ cdmDatabaseSchema
   ))
 
-  fieldChecks <- merge(x = fieldChecks, y = tableChecks[, c("cdmTableName", "schema")], by = "cdmTableName", all.x = TRUE)
+  fieldChecks <- merge(x = fieldChecks, y = tableChecks[, c("cdmTableName", "schema", "measurePersonCompleteness")], by = "cdmTableName", all.x = TRUE)
+
+  if (!'runForCohort' %in% names(fieldChecks)) {
+    # If no runForCohort specified, take value from measurePersonCompleteness.
+    # This indicates that the table contains a person_id that the cohort table can be joined on.
+    fieldChecks$runForCohort <- ifelse(
+      fieldChecks$measurePersonCompleteness == 'Yes' | tolower(fieldChecks$cdmTableName) == 'person',
+      'Yes',
+      'No'
+    )
+  }
 
   checksToInclude <- checkDescriptionsDf$checkName[sapply(checkDescriptionsDf$checkName, function(check) {
     !is.null(eval(parse(text = sprintf("tableChecks$%s", check)))) |
@@ -262,8 +273,24 @@ executeDqChecks <- function(connectionDetails,
     checkDescriptionsDf <- checkDescriptionsDf[checkDescriptionsDf$checkName %in% checkNames, ]
   }
 
+  # drop check descriptions whose evaluation filter matches no row of the threshold files,
+  # e.g. because tablesToExclude removed every table the check runs on
+  hasChecksToRun <- vapply(seq_len(nrow(checkDescriptionsDf)), function(i) {
+    filterExpression <- sprintf(
+      "%sChecks %%>%% dplyr::filter(%s)",
+      tolower(checkDescriptionsDf$checkLevel[i]),
+      checkDescriptionsDf$evaluationFilter[i]
+    )
+    nrow(eval(parse(text = filterExpression))) > 0
+  }, logical(1))
+  checkDescriptionsDf <- checkDescriptionsDf[hasChecksToRun, ]
+
   if (nrow(checkDescriptionsDf) == 0) {
-    stop("No checks are available based on excluded tables. Please review tablesToExclude.")
+    stop(paste(
+      "No checks are available to run.",
+      "Verify that checkNames, checkLevels, checkSeverity, tablesToExclude and the threshold files",
+      "select at least one check."
+    ))
   }
 
   if (!.containsNAchecks(checkDescriptionsDf$checkName)) {
