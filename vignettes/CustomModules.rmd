@@ -1,0 +1,166 @@
+---
+title: "Custom Modules: Checks for Extension Tables"
+date: "`r Sys.Date()`"
+output:
+  pdf_document:
+    number_sections: true
+    toc: true
+  html_document:
+    number_sections: true
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Custom Modules: Checks for Extension Tables}
+  %\VignetteEncoding{UTF-8}
+  %\VignetteEngine{knitr::knitr}
+---
+
+# What is a module?
+
+A *module* is a folder that adds data quality checks to DQD **without modifying the package**. Modules are meant for
+tables and contexts that are not part of the standard OMOP CDM, such as the
+[Waveform](https://ohdsi.github.io/WaveformWG/) and [GIS](https://ohdsi.github.io/GIS/) extension tables, or for site- or
+network-specific checks that you want to keep in your own repository.
+
+A module can do two things:
+
+1. **Run the existing check types on new tables.** Add rows for the new tables and fields to the threshold files and the
+   packaged checks (`cdmTable`, `cdmField`, `isRequired`, `isPrimaryKey`, `isForeignKey`, `measureValueCompleteness`, ...)
+   run on them.
+2. **Add new check types** with their own SQL, for logic that spans tables or does not fit a packaged check.
+
+Modules are passed to `executeDqChecks()` (and `listDqChecks()` and `reEvaluateThresholds()`) with `modulePaths`:
+
+```r
+DataQualityDashboard::executeDqChecks(
+  connectionDetails = connectionDetails,
+  cdmDatabaseSchema = cdmDatabaseSchema,
+  resultsDatabaseSchema = resultsDatabaseSchema,
+  cdmSourceName = "My CDM",
+  cdmVersion = "5.4",
+  outputFolder = outputFolder,
+  modulePaths = c("waveform", "gis")  # bundled modules by name, or paths to your own folders
+)
+```
+
+Module results appear in the same JSON file, results table and dashboard as the packaged checks.
+
+# Bundled example modules
+
+Two modules ship with the package in `system.file("modules", package = "DataQualityDashboard")`. They are examples, and a
+starting point for your own modules. Both assume that the extension tables are in the CDM schema.
+
+| Module | Tables | New check types |
+|:--|:--|:--|
+| `waveform` | `WAVEFORM_OCCURRENCE`, `WAVEFORM_REGISTRY`, `WAVEFORM_CHANNEL_METADATA`, `WAVEFORM_FEATURE` | `waveformNumOfFilesMatch`, `waveformFileWithinOccurrence`, `waveformInheritedKeysMatch`, `waveformTargetUriUnique`, `waveformValuePopulated`, `waveformStartBeforeEndDatetime` |
+| `gis` | `LOCATION_HISTORY`, `EXTERNAL_EXPOSURE` | `gisLocationHistoryOverlap`, `gisPersonLocationHistoryCompleteness`, `gisExposureWithinLocationHistory`, `gisExposureValuePopulated`, `gisNumericValueHasUnit` |
+
+Both modules also run packaged checks on every field of their tables, as specified in the
+[Waveform extension table specifications](https://ohdsi.github.io/WaveformWG/waveform-tables.html) and the
+[OMOP GIS schema extensions](https://ohdsi.github.io/GIS/schema-extensions.html). The extensions are still evolving, so
+check the module's CSV files against the current specification before relying on them. The thresholds are defaults
+and should be reviewed for your data; see the `*Notes` columns of the table level files for places where they are
+likely to need changing.
+
+`listDqChecks(modulePaths = "waveform")` lists the checks, descriptions and thresholds a module adds.
+
+# Anatomy of a module
+
+```
+myModule/
+  check_descriptions.csv   new check types
+  table_level.csv          table level thresholds, one row per table the module adds
+  field_level.csv          field level thresholds
+  concept_level.csv        concept level thresholds
+  sql/                     the SQL templates named in check_descriptions.csv
+```
+
+Every file is optional, but a module needs at least one. Use the packaged files in `system.file("csv", package =
+"DataQualityDashboard")` as a reference for the columns.
+
+## check_descriptions.csv
+
+Same columns as `OMOP_CDM_Check_Descriptions.csv`: `checkLevel`, `checkName`, `checkDescription`, `kahnContext`,
+`kahnCategory`, `kahnSubcategory`, `sqlFile`, `evaluationFilter` and `severity`.
+
+* `sqlFile` is the name of a file in the module's `sql` folder.
+* `evaluationFilter` selects the rows of the threshold file (of the same level) that the check runs on, so it normally
+  tests the check's own column: `waveformNumOfFilesMatch=='Yes'`.
+* `checkName` must be unique across the package and all modules, and is also the name of the check's column in the
+  threshold file. Prefixing the names of your checks with the module name avoids clashes.
+
+## Threshold files
+
+A threshold file has one row per table (table level), field (field level) or concept (concept level), exactly like the
+packaged files. For a check named `myCheck` add the columns `myCheck`, `myCheckThreshold` and, optionally,
+`myCheckNotes`. A row runs the check when the filter in `evaluationFilter` is true for it.
+
+* Table names are matched in upper case; DQD upper-cases them for you.
+* A new table needs a table level row (with `cdmTableName`, `schema`, `isRequired`) so that `cdmTable` runs on it, and
+  field level rows so that `cdmField`, `measureValueCompleteness` and the other packaged checks run on its fields. The
+  `cdmTable`, `cdmField` and `measureValueCompleteness` rows are also what lets DQD mark checks on a missing or empty
+  table or field as *Not Applicable*.
+* A module may not redefine a table or field that already has a row in the packaged files. It adds new tables.
+* Columns that exist in both the module and the packaged files are combined; where one is text and the other numeric,
+  both become text.
+* Set `runForCohort` to `Yes` on the rows of tables that have a `person_id`, so that the cohort restriction (see
+  *Running the DQD on a Cohort*) applies to them. When it is not set, DQD derives it from `measurePersonCompleteness`,
+  which is blank for the rows of extension tables, so the cohort would be ignored.
+
+## SQL templates
+
+Templates are [OHDSI SQL](https://ohdsi.github.io/SqlRender/articles/UsingSqlRender.html), rendered with SqlRender
+and translated to the dialect of your database, as for the packaged checks. Each template returns exactly one row with
+three columns:
+
+```sql
+SELECT
+    num_violated_rows,
+    CASE WHEN denominator.num_rows = 0 THEN 0
+         ELSE 1.0*num_violated_rows/denominator.num_rows END AS pct_violated_rows,
+    denominator.num_rows AS num_denominator_rows
+FROM (...) violated_row_count, (...) denominator;
+```
+
+Every column of the threshold row the check runs on is available as a parameter (`@cdmTableName`, `@cdmFieldName`, and
+any parameter columns of your own such as `@waveformStartBeforeEndDatetimeFieldName`), as are `@cdmDatabaseSchema`,
+`@vocabDatabaseSchema`, `@schema` (the schema of the table row) and, when a cohort is used, `@cohort`,
+`@cohortDatabaseSchema`, `@cohortTableName` and `@cohortDefinitionId`. Look at the templates of the bundled modules,
+which show how to restrict a check to a cohort:
+
+```sql
+{@cohort & '@runForCohort' == 'Yes'}?{
+JOIN @cohortDatabaseSchema.@cohortTableName c
+    ON cdmTable.person_id = c.subject_id
+    AND c.cohort_definition_id = @cohortDefinitionId
+}
+```
+
+A check that does not have a column to join the cohort on can leave the cohort out; say so in the template header.
+
+# Writing and testing your own module
+
+1. Copy a bundled module (`system.file("modules", "gis", package = "DataQualityDashboard")`) and adapt it.
+2. Check that it loads and the checks you expect are listed:
+   `listDqChecks(modulePaths = "path/to/myModule")`.
+3. Run only your checks on a test database while you develop. `checkNames` limits the checks, `tablesToExclude` the
+   tables:
+
+   ```r
+   executeDqChecks(
+     ..., modulePaths = "path/to/myModule",
+     checkNames = c("cdmTable", "cdmField", "measureValueCompleteness", "myCheck"),
+     tablesToExclude = listDqChecks(cdmVersion = "5.4")$tableChecks$cdmTableName
+   )
+   ```
+4. Pass the same `modulePaths` to `reEvaluateThresholds()` if you re-evaluate results with changed thresholds, so
+   that your checks' thresholds are applied.
+
+`sqlOnly = TRUE` works with modules; the SQL of a module check is written next to the packaged checks'.
+
+# Limitations
+
+* Module checks are not described in the *Data Quality Check Types* pages; document them in your module.
+* The SQL of a module is looked up as a single file per check (no per-dialect files). Use OHDSI SQL and let SqlRender
+  translate it.
+* The packaged checks read a module's tables from the schema in the table level `schema` column (`CDM`, `VOCAB` or
+  `COHORT`). The templates of the bundled modules read the extension tables they join to from the CDM schema.

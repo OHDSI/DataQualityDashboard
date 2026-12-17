@@ -25,6 +25,8 @@
 #' @param fieldCheckThresholdLoc    The location of the threshold file for evaluating the field checks. If not specified the default thresholds will be applied.
 #' @param conceptCheckThresholdLoc  The location of the threshold file for evaluating the concept checks. If not specified the default thresholds will be applied.
 #' @param cdmVersion                The CDM version to target for the data source. By default, 5.3 is used.
+#' @param modulePaths               (OPTIONAL) Paths to module directories (or names of bundled modules) that were used to produce the results,
+#'                                  so that the thresholds of their checks are re-evaluated too. See \code{vignette("CustomModules")}.
 #'
 #' @return A list containing the re-evaluated DQD results
 #'
@@ -36,7 +38,8 @@ reEvaluateThresholds <- function(jsonFilePath,
                                  tableCheckThresholdLoc = "default",
                                  fieldCheckThresholdLoc = "default",
                                  conceptCheckThresholdLoc = "default",
-                                 cdmVersion = "5.3") {
+                                 cdmVersion = "5.3",
+                                 modulePaths = c()) {
   # Read in results to data frame --------------------------------------
   dqdResults <- jsonlite::read_json(path = jsonFilePath)
 
@@ -63,8 +66,20 @@ reEvaluateThresholds <- function(jsonFilePath,
   # Read in  new thresholds ----------------------------------------------
   tableChecks <- .readThresholdFile(tableCheckThresholdLoc, defaultLoc = sprintf("OMOP_CDMv%s_Table_Level.csv", cdmVersion))
   fieldChecks <- .readThresholdFile(fieldCheckThresholdLoc, defaultLoc = sprintf("OMOP_CDMv%s_Field_Level.csv", cdmVersion))
-  fieldChecks$cdmFieldName <- toupper(fieldChecks$cdmFieldName) # Uppercase in results, lowercase in threshold files
   conceptChecks <- .readThresholdFile(conceptCheckThresholdLoc, defaultLoc = "OMOP_CDM_Concept_Level.csv")
+
+  if (length(modulePaths) > 0) {
+    checkDescriptions <- readr::read_csv(
+      system.file("csv", "OMOP_CDM_Check_Descriptions.csv", package = "DataQualityDashboard"),
+      show_col_types = FALSE
+    )
+    withModules <- .applyModules(modulePaths, checkDescriptions, tableChecks, fieldChecks, conceptChecks)
+    tableChecks <- withModules$tableChecks
+    fieldChecks <- withModules$fieldChecks
+    conceptChecks <- withModules$conceptChecks
+  }
+
+  fieldChecks$cdmFieldName <- toupper(fieldChecks$cdmFieldName) # Uppercase in results, lowercase in threshold files
   .stopIfDuplicateConcepts(conceptChecks)
   conceptChecks$cdmFieldName <- toupper(conceptChecks$cdmFieldName)
 

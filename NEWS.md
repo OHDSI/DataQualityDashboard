@@ -22,6 +22,12 @@ The CDM documentation columns in the v5.3, v5.4, and v5.5 threshold files have b
 - v5.4 results are unchanged; the consolidated file is identical to the previous v5.4 file
 - For v5.3, unit concepts 8784 and 8785 have been removed from `plausibleUnitConceptIds` for concept 3019550 (Sodium [Moles/volume] in Serum or Plasma). These are cell count units and are not plausible for a molar concentration measurement; they had been added to the v5.3 file in error and were never present in the v5.4 file
 
+### Custom modules
+
+**`executeDqChecks` has a new `modulePaths` argument for adding checks without modifying the package.** A module is a folder with its own check descriptions, threshold files and SQL templates. It can run the packaged checks on tables the CDM does not define, and add new check types. `listDqChecks` and `reEvaluateThresholds` accept the same argument. Two example modules are bundled in `inst/modules`: `waveform` ([Waveform extension tables](https://ohdsi.github.io/WaveformWG/)) and `gis` ([GIS extension tables](https://ohdsi.github.io/GIS/)). See the new [Custom Modules](https://ohdsi.github.io/DataQualityDashboard/articles/CustomModules.html) article. Existing runs are unaffected: no module is used unless `modulePaths` is given.
+
+The `isForeignKey` check can now reference any table in the CDM schema. It was previously limited to a fixed list of tables, so a foreign key to, for example, `MEASUREMENT` produced invalid SQL.
+
 ### Bugfixes
 
 - `executeDqChecks` now stops with a clear error before running any check when the selected options leave no checks to run (e.g. when `tablesToExclude` excludes every table a requested check runs on). Previously it ran the checks and then failed with the cryptic error `replacement has 1 row, data has 0`
