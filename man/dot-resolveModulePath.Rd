@@ -7,14 +7,15 @@
 .resolveModulePath(modulePath)
 }
 \arguments{
-\item{modulePath}{The path or bundled name of a module}
+\item{modulePath}{The path, bundled name or package name of a module}
 }
 \value{
 The normalized path to the module directory
 }
 \description{
-A module is given as a path to a directory. For convenience, the name of a module bundled with the package
-(see \code{system.file("modules", package = "DataQualityDashboard")}) is also accepted, unless a directory of that
-name exists relative to the working directory.
+A module is given as a path to a directory, which wins if it exists. Otherwise the name is looked up among the modules
+bundled with the package (see \code{system.file("modules", package = "DataQualityDashboard")}), and then among the
+installed R packages: a package that has a module in its \code{inst/csv} and \code{inst/sql} folders can be used by its
+package name.
 }
 \keyword{internal}

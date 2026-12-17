@@ -75,18 +75,98 @@ test_that("an unknown module, a duplicate module and a module without SQL are re
   expect_error(listDqChecks(modulePaths = createTestModule(writeSql = FALSE)), "SQL template.*not found")
 })
 
-test_that("a module cannot redefine a packaged check or table", {
-  expect_error(
-    listDqChecks(modulePaths = createTestModule(checkName = "isRequired")),
-    "already exist"
+test_that("a module check with the name of a packaged check is skipped with a warning", {
+  path <- createTestModule(checkName = "isRequired")
+  expect_warning(
+    withModules <- listDqChecks(modulePaths = path),
+    "already exist and will not be executed: isRequired"
   )
+  baseline <- listDqChecks()
+  expect_equal(nrow(withModules$checkDescriptions), nrow(baseline$checkDescriptions))
+  expect_false(any(grepl("table_test_module_check", withModules$checkDescriptions$sqlFile)))
+  # the module's tables are still added
+  expect_true("TEST_TABLE" %in% withModules$tableChecks$cdmTableName)
 
+  # a clash between two modules skips the check of the later one
+  first <- createTestModule(name = "first")
+  second <- createTestModule(name = "second")
+  secondTables <- read.csv(file.path(second, "table_level.csv"), check.names = FALSE)
+  secondTables$cdmTableName <- "other_table"
+  write.csv(secondTables, file.path(second, "table_level.csv"), row.names = FALSE)
+  expect_warning(
+    both <- listDqChecks(modulePaths = c(first, second)),
+    "Module 'second' defines check"
+  )
+  expect_equal(sum(both$checkDescriptions$checkName == "testModuleCheck"), 1)
+})
+
+test_that("a module cannot redefine a packaged table", {
   path <- createTestModule()
   readr::write_csv(
     data.frame(cdmTableName = "person", schema = "CDM", isRequired = "Yes"),
     file.path(path, "table_level.csv")
   )
   expect_error(listDqChecks(modulePaths = path), "already have table level thresholds")
+})
+
+test_that("module metadata is read, validated and checked against the installed version", {
+  path <- createTestModule()
+  writeMetadata <- function(content) writeLines(content, file.path(path, "module.json"))
+
+  writeMetadata('{"name": "My module", "version": "1.2.0", "description": "x"}')
+  expect_no_warning(listDqChecks(modulePaths = path))
+  metadata <- DataQualityDashboard:::.readModuleMetadata(path)
+  expect_equal(metadata$name, "My module")
+  expect_equal(DataQualityDashboard:::.readModule(path, names(listDqChecks()$checkDescriptions))$name, "My module")
+  expect_null(DataQualityDashboard:::.readModuleMetadata(tempdir()))
+
+  writeMetadata('{"name": "My module"}')
+  expect_error(listDqChecks(modulePaths = path), "missing: version")
+  writeMetadata('{"name": "My module", "version": "one"}')
+  expect_error(listDqChecks(modulePaths = path), "not a valid version")
+  writeMetadata('{"name": "", "version": "1.0.0"}')
+  expect_error(listDqChecks(modulePaths = path), "non-empty string")
+  writeMetadata('{"name": "My module", "version": ')
+  expect_error(listDqChecks(modulePaths = path), "not valid JSON")
+
+  writeMetadata('{"name": "My module", "version": "1.0.0", "minDqdVersion": "99.0.0"}')
+  expect_warning(listDqChecks(modulePaths = path), "requires DataQualityDashboard 99.0.0")
+})
+
+test_that("the bundled modules have valid metadata", {
+  for (module in c("waveform", "gis")) {
+    metadata <- DataQualityDashboard:::.readModuleMetadata(system.file("modules", module, package = "DataQualityDashboard"))
+    expect_equal(metadata$name, module)
+  }
+})
+
+test_that("modules in the layout of an R package (prefixed files in csv/ and sql/) are found", {
+  source <- createTestModule()
+  root <- file.path(tempfile("pkg"), "inst")
+  dir.create(file.path(root, "csv"), recursive = TRUE)
+  file.copy(file.path(source, "sql"), root, recursive = TRUE)
+  file.copy(file.path(source, "check_descriptions.csv"), file.path(root, "csv", "tst_check_description.csv"))
+  file.copy(file.path(source, "table_level.csv"), file.path(root, "csv", "tst_table_level.csv"))
+
+  # the checkout of the repository, and the installed package, which has no inst folder
+  for (path in c(dirname(root), root)) {
+    withModules <- listDqChecks(modulePaths = path)
+    expect_true("testModuleCheck" %in% withModules$checkDescriptions$checkName)
+    expect_true("TEST_TABLE" %in% withModules$tableChecks$cdmTableName)
+    expect_true(file.exists(file.path(
+      withModules$checkDescriptions$sqlDir[withModules$checkDescriptions$checkName == "testModuleCheck"],
+      "table_test_module_check.sql"
+    )))
+  }
+
+  # two files of the same kind are ambiguous
+  file.copy(file.path(source, "table_level.csv"), file.path(root, "csv", "other_table_level.csv"))
+  expect_error(listDqChecks(modulePaths = root), "more than one file")
+})
+
+test_that("a module can be referred to by the name of an installed package", {
+  # DataQualityDashboard itself has no module in csv/, so it is not a module
+  expect_error(listDqChecks(modulePaths = "stats"), "was not found")
 })
 
 test_that("module columns whose type differs from the packaged file are combined as character", {

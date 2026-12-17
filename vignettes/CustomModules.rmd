@@ -67,6 +67,7 @@ likely to need changing.
 
 ```
 myModule/
+  module.json              optional: name, version and description of the module
   check_descriptions.csv   new check types
   table_level.csv          table level thresholds, one row per table the module adds
   field_level.csv          field level thresholds
@@ -74,8 +75,41 @@ myModule/
   sql/                     the SQL templates named in check_descriptions.csv
 ```
 
+Modules are maintained outside of DQD, for example in the repository of the working group that owns the extension
+tables. A module can also be an R package with the same files in `inst/csv` and `inst/sql`:
+
+```
+myModulePackage/
+  inst/
+    csv/mymodule_check_description.csv   a prefix, and the singular "description", are allowed
+    csv/mymodule_table_level.csv
+    csv/mymodule_field_level.csv
+    sql/table_my_check.sql
+```
+
+`modulePaths` accepts the path of a checkout (`"path/to/myModulePackage"`, DQD looks in `inst`), the path of the installed
+package folder, or just the **name of the installed package** (`"myModulePackage"`). A name is looked up in this order:
+a folder of that name relative to the working directory, a module bundled with DQD, an installed package.
+
 Every file is optional, but a module needs at least one. Use the packaged files in `system.file("csv", package =
 "DataQualityDashboard")` as a reference for the columns.
+
+## module.json
+
+An optional file that describes and versions the module. DQD logs the name and version when it adds the module.
+
+```json
+{
+  "name": "waveform",
+  "version": "0.1.0",
+  "description": "Checks for the OMOP Waveform extension tables.",
+  "maintainer": "Waveform Working Group",
+  "minDqdVersion": "2.8.9"
+}
+```
+
+`name` and `version` are required when the file is present. DQD gives a warning when `minDqdVersion` is higher than
+the installed version of DQD.
 
 ## check_descriptions.csv
 
@@ -85,8 +119,9 @@ Same columns as `OMOP_CDM_Check_Descriptions.csv`: `checkLevel`, `checkName`, `c
 * `sqlFile` is the name of a file in the module's `sql` folder.
 * `evaluationFilter` selects the rows of the threshold file (of the same level) that the check runs on, so it normally
   tests the check's own column: `waveformNumOfFilesMatch=='Yes'`.
-* `checkName` must be unique across the package and all modules, and is also the name of the check's column in the
-  threshold file. Prefixing the names of your checks with the module name avoids clashes.
+* `checkName` should be unique across the package and all modules, and is also the name of the check's column in the
+  threshold file. Prefixing the names of your checks with the module name avoids clashes. If a module defines a check
+  that already exists, DQD gives a warning and does **not** execute the module's version; the existing check is used.
 
 ## Threshold files
 
@@ -136,6 +171,17 @@ JOIN @cohortDatabaseSchema.@cohortTableName c
 ```
 
 A check that does not have a column to join the cohort on can leave the cohort out; say so in the template header.
+
+# Module, or custom check?
+
+Create a **module** when the checks are meant to be reused by others and kept apart from DQD: checks for an extension
+or other non-standard set of tables, checks for a clinical area (for example oncology or vital signs) that not every site
+needs, or anything a working group wants to version and release on its own schedule. A module is additive: it is only
+run when it is named in `modulePaths`, and the base DQD checks are unchanged.
+
+Do **not** create a module for a change that every DQD user should get. A new general check type, or a different threshold
+for a standard CDM table, belongs in DQD itself (a pull request to this repository). For a one-off query that you do not
+need to track as a data quality check, run the SQL yourself.
 
 # Writing and testing your own module
 
