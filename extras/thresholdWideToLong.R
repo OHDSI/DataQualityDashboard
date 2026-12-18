@@ -4,11 +4,11 @@
 library(tidyverse)
 
 in_path <- "inst/csv"
-out_path <- "extras/thresholdsLongFormat"
-version <- "5.4"
+out_path <- "tests/testthat/inst/"
+version <- "5.3"
 tableLevelThreshold <- sprintf("OMOP_CDMv%s_Table_Level.csv", version)
 fieldLevelThreshold <- sprintf("OMOP_CDMv%s_Field_Level.csv", version)
-conceptLevelThreshold <- sprintf("OMOP_CDMv%s_Concept_Level.csv", version)
+conceptLevelThreshold <- "OMOP_CDM_Concept_Level.csv"
 
 dir.create(out_path, showWarnings = FALSE)
 
@@ -22,11 +22,6 @@ checkValue <- tableLevel %>%
   select(
     cdmTableName,
     !c(
-      conceptPrefix,
-      tableDescription,
-      validation,
-      userGuidance,
-      etlConventions,
       ends_with("Threshold"),
       ends_with("Notes")
     )
@@ -111,10 +106,6 @@ checkValue <- fieldLevel %>%
     cdmTableName,
     cdmFieldName,
     !c(
-      databaseSchema,
-      userGuidance,
-      etlConventions,
-      runForCohort,
       ends_with("Threshold"),
       ends_with("Notes"),
       ends_with("TableName"),
@@ -162,7 +153,10 @@ fieldLevelChecks <- checkValue %>%
     checkParameter_FieldName = FieldName,
     Notes,
     .keep = 'none'
-  )
+  ) %>%
+  relocate(Notes, .after = last_col())
+  
+  
 
 # unique(fieldLevelChecks$checkName)
 # View(fieldLevelChecks)
@@ -252,7 +246,8 @@ conceptLevelChecks <- checkValue %>%
     checkParameter = if_else(checkValue == 'Yes', NA, checkValue),
     Notes,
     .keep = 'none'
-  )
+  ) %>%
+  relocate(Notes, .after = last_col())
 
 # unique(conceptLevelChecks$checkName)
 # View(conceptLevelChecks)
