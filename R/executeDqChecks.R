@@ -24,6 +24,7 @@
 #' @param vocabDatabaseSchema       The fully qualified database name of the vocabulary schema (default is to set it as the cdmDatabaseSchema)
 #' @param numThreads                The number of concurrent threads to use to execute the queries
 #' @param cdmSourceName             The name of the CDM data source
+#' @param checkConfig               A DQ check configuration created by \code{\link{createDqCheckConfig}()}.
 #' @param sqlOnly                   Should the SQLs be executed (FALSE) or just returned (TRUE)?
 #' @param sqlOnlyUnionCount         (OPTIONAL) In sqlOnlyIncrementalInsert mode, how many SQL commands to union in each query to insert check results into results table (can speed processing when queries done in parallel). Default is 1.
 #' @param sqlOnlyIncrementalInsert  (OPTIONAL) In sqlOnly mode, boolean to determine whether to generate SQL queries that insert check results and associated metadata into results table.  Default is FALSE (for backwards compatibility to <= v2.2.0)
@@ -34,8 +35,6 @@
 #' @param writeTableName            The name of the results table. Defaults to `dqdashboard_results`.  Used when sqlOnly or writeToTable is True.
 #' @param writeToCsv                Boolean to indicate if the check results will be written to a csv file. Default is FALSE
 #' @param csvFile                   (OPTIONAL) CSV file to write results
-#' @param checkConfig               A DQ check configuration created by
-#'                                  \code{\link{createDqCheckConfig}()}.
 #' @param cohortDefinitionId        The cohort definition id for the cohort you wish to run the DQD on. The package assumes a standard OHDSI cohort table
 #'                                  with the fields cohort_definition_id and subject_id.
 #' @param cohortDatabaseSchema      The schema where the cohort table is located.
@@ -62,6 +61,7 @@ executeDqChecks <- function(
   resultsDatabaseSchema,
   vocabDatabaseSchema = cdmDatabaseSchema,
   cdmSourceName,
+  checkConfig = createDqCheckConfig(),
   numThreads = 1,
   sqlOnly = FALSE,
   sqlOnlyUnionCount = 1,
@@ -73,7 +73,6 @@ executeDqChecks <- function(
   writeTableName = "dqdashboard_results",
   writeToCsv = FALSE,
   csvFile = "",
-  checkConfig = createDqCheckConfig(),
   cohortDefinitionId = c(),
   cohortDatabaseSchema = resultsDatabaseSchema,
   cohortTableName = "cohort",

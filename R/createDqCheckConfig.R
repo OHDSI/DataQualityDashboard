@@ -56,7 +56,8 @@ createDqCheckConfig <- function(
   tableCheckThresholdLoc = "default",
   fieldCheckThresholdLoc = "default",
   conceptCheckThresholdLoc = "default",
-  cdmVersion = "5.3") {
+  cdmVersion = "5.3"
+) {
   if (!is.character(checkLevels) ||
       !all(checkLevels %in% c("TABLE", "FIELD", "CONCEPT"))) {
     stop(

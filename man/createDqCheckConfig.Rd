@@ -11,6 +11,8 @@ createDqCheckConfig(
   tablesToExclude = c("CONCEPT", "VOCABULARY", "CONCEPT_ANCESTOR",
     "CONCEPT_RELATIONSHIP", "CONCEPT_CLASS", "CONCEPT_SYNONYM", "RELATIONSHIP", "DOMAIN",
     "DRUG_STRENGTH", "PACK_CONTENT", "CONCEPT_METADATA", "CONCEPT_RELATIONSHIP_METADATA"),
+  checkDescriptionLoc = "default",
+  checkSqlLoc = NULL,
   tableCheckThresholdLoc = "default",
   fieldCheckThresholdLoc = "default",
   conceptCheckThresholdLoc = "default",
@@ -29,6 +31,9 @@ execute.}
 
 \item{tablesToExclude}{Optional character vector containing CDM tables to
 exclude.}
+
+\item{checkDescriptionLoc}{Location of the check description file, or
+`"default"` to use the packaged description file.}
 
 \item{tableCheckThresholdLoc}{Location of the table level threshold file, or
 `"default"` to use the packaged thresholds.}

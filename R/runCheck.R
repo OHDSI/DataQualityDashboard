@@ -94,7 +94,7 @@
         unlist(columns, recursive = FALSE)
       )
 
-      sql <- do.call(loadRenderTranslateSql, params)
+      sql <- do.call(.loadRenderTranslateSql, params)
 
       if (sqlOnly && sqlOnlyIncrementalInsert) {
         checkQuery <- .createSqlOnlyQueries(

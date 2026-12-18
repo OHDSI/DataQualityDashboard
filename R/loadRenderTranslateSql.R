@@ -16,7 +16,7 @@
 #'
 #' @return
 #' Returns a string containing the rendered SQL.
-loadRenderTranslateSql <- function(
+.loadRenderTranslateSql <- function(
   sqlFilename,
   sqlFolder = NULL,
   dbms = "sql server",

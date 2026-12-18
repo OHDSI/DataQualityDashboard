@@ -10,6 +10,7 @@ executeDqChecks(
   resultsDatabaseSchema,
   vocabDatabaseSchema = cdmDatabaseSchema,
   cdmSourceName,
+  checkConfig = createDqCheckConfig(),
   numThreads = 1,
   sqlOnly = FALSE,
   sqlOnlyUnionCount = 1,
@@ -21,7 +22,6 @@ executeDqChecks(
   writeTableName = "dqdashboard_results",
   writeToCsv = FALSE,
   csvFile = "",
-  checkConfig = createDqCheckConfig(),
   cohortDefinitionId = c(),
   cohortDatabaseSchema = resultsDatabaseSchema,
   cohortTableName = "cohort",
@@ -38,6 +38,8 @@ executeDqChecks(
 \item{vocabDatabaseSchema}{The fully qualified database name of the vocabulary schema (default is to set it as the cdmDatabaseSchema)}
 
 \item{cdmSourceName}{The name of the CDM data source}
+
+\item{checkConfig}{A DQ check configuration created by \code{\link{createDqCheckConfig}()}.}
 
 \item{numThreads}{The number of concurrent threads to use to execute the queries}
 
@@ -60,9 +62,6 @@ executeDqChecks(
 \item{writeToCsv}{Boolean to indicate if the check results will be written to a csv file. Default is FALSE}
 
 \item{csvFile}{(OPTIONAL) CSV file to write results}
-
-\item{checkConfig}{A DQ check configuration created by
-\code{\link{createDqCheckConfig}()}.}
 
 \item{cohortDefinitionId}{The cohort definition id for the cohort you wish to run the DQD on. The package assumes a standard OHDSI cohort table
 with the fields cohort_definition_id and subject_id.}

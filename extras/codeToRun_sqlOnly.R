@@ -2,10 +2,14 @@
 #' There are two main advantages of running DQD in  sqlOnlyIncrementalInsert mode:
 #' - Create queries locally, before sending to server. This allows for inspection of code before execution.
 #' - Faster. With sqlOnlyUnionCount > 1 multiple checks can be executed in parallel in one query.
+#' - Since these are fully functional queries, this can help with debugging.
+#' - In the results output by the sqlOnlyIncrementalInsert queries, placeholders are populated for execution_time, query_text, and warnings/errors; and the NOT_APPLICABLE rules are not applied.
+#' - In order to use the generated SQL to insert metadata and check results into output table, you must set sqlOnlyIncrementalInsert = TRUE.  Otherwise sqlOnly is backwards compatable with <= v2.2.0, generating queries which run the checks but don't store the results.
 
 library(DataQualityDashboard)
 
 # ConnectionDetails object needed for sql dialect
+# This does not need to be a live database connection, just a valid reference.
 dbmsConnectionDetails <- DatabaseConnector::createConnectionDetails(
   dbms = "spark", # any valid options - such as 'redshift', 'sql server', etc.
   pathToDriver = "/"
@@ -26,10 +30,12 @@ sqlOnlyIncrementalInsert <- TRUE # If FALSE, then pre v2.3.0 format.  If TRUE, t
 
 verboseMode <- TRUE
 
-cdmVersion <- "5.3" # version of your CDM
-checkLevels <- c("TABLE", "FIELD", "CONCEPT")
-tablesToExclude <- c()
-checkNames <- c()
+checkConfig <- DataQualityDashboard::createDqCheckConfig(
+  checkLevels = c("TABLE", "FIELD", "CONCEPT"),
+  checkNames = c(),
+  tablesToExclude = c(),
+  cdmVersion = "5.3"
+)
 
 DataQualityDashboard::executeDqChecks(
   connectionDetails = dbmsConnectionDetails,
@@ -41,9 +47,6 @@ DataQualityDashboard::executeDqChecks(
   sqlOnlyUnionCount = sqlOnlyUnionCount,
   sqlOnlyIncrementalInsert = sqlOnlyIncrementalInsert,
   outputFolder = sqlFolder,
-  checkLevels = checkLevels,
   verboseMode = verboseMode,
-  cdmVersion = cdmVersion,
-  tablesToExclude = tablesToExclude,
-  checkNames = checkNames
+  checkConfig = checkConfig
 )
