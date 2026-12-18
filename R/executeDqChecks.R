@@ -112,6 +112,7 @@ executeDqChecks <- function(
   checkNames <- checkConfig$checkNames
   tablesToExclude <- checkConfig$tablesToExclude
   checkDescriptionLoc <- checkConfig$checkDescriptionLoc
+  checkSqlLoc <- checkConfig$checkSqlLoc
   tableCheckThresholdLoc <- checkConfig$tableCheckThresholdLoc
   fieldCheckThresholdLoc <- checkConfig$fieldCheckThresholdLoc
   conceptCheckThresholdLoc <- checkConfig$conceptCheckThresholdLoc
@@ -315,6 +316,7 @@ executeDqChecks <- function(
   resultsList <- ParallelLogger::clusterApply(
     cluster = cluster, x = checkDescriptions,
     fun = .runCheck,
+    checkSqlLoc,
     tableChecks,
     fieldChecks,
     conceptChecks,

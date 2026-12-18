@@ -17,6 +17,7 @@
 #' Internal function to run and process each data quality check.
 #'
 #' @param checkDescription          The description of the data quality check
+#' @param checkSqlLoc               The location of the SQL files for the check
 #' @param tableChecks               A dataframe containing the table checks
 #' @param fieldChecks               A dataframe containing the field checks
 #' @param conceptChecks             A dataframe containing the concept checks
@@ -41,6 +42,7 @@
 #' @keywords internal
 #'
 .runCheck <- function(checkDescription,
+                      checkSqlLoc,
                       tableChecks,
                       fieldChecks,
                       conceptChecks,
@@ -81,7 +83,7 @@
       params <- c(
         list(dbms = connectionDetails$dbms),
         list(sqlFilename = checkDescription$sqlFile),
-        list(packageName = "DataQualityDashboard"),
+        list(sqlFolder = checkSqlLoc),
         list(warnOnMissingParameters = FALSE),
         list(cdmDatabaseSchema = cdmDatabaseSchema),
         list(cohortDatabaseSchema = cohortDatabaseSchema),
@@ -92,7 +94,7 @@
         unlist(columns, recursive = FALSE)
       )
 
-      sql <- do.call(SqlRender::loadRenderTranslateSql, params)
+      sql <- do.call(loadRenderTranslateSql, params)
 
       if (sqlOnly && sqlOnlyIncrementalInsert) {
         checkQuery <- .createSqlOnlyQueries(

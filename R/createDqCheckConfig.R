@@ -52,6 +52,7 @@ createDqCheckConfig <- function(
     "CONCEPT_RELATIONSHIP_METADATA"
   ),
   checkDescriptionLoc = "default",
+  checkSqlLoc = NULL,
   tableCheckThresholdLoc = "default",
   fieldCheckThresholdLoc = "default",
   conceptCheckThresholdLoc = "default",
@@ -110,6 +111,7 @@ createDqCheckConfig <- function(
       checkNames = checkNames,
       tablesToExclude = tablesToExclude,
       checkDescriptionLoc = checkDescriptionLoc,
+      checkSqlLoc = checkSqlLoc,
       tableCheckThresholdLoc = tableCheckThresholdLoc,
       fieldCheckThresholdLoc = fieldCheckThresholdLoc,
       conceptCheckThresholdLoc = conceptCheckThresholdLoc,
