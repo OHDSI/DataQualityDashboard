@@ -47,6 +47,8 @@
 #' @param tableCheckThresholdLoc    The location of the threshold file for evaluating the table checks. If not specified the default thresholds will be applied.
 #' @param fieldCheckThresholdLoc    The location of the threshold file for evaluating the field checks. If not specified the default thresholds will be applied.
 #' @param conceptCheckThresholdLoc  The location of the threshold file for evaluating the concept checks. If not specified the default thresholds will be applied.
+#' @param modulePaths               (OPTIONAL) Paths to module directories that add checks for additional tables or contexts without modifying the package.
+#'                                  The name of a bundled module (e.g. "waveform" or "gis") can be given instead of a path. See \code{vignette("CustomModules")}.
 #'
 #' @return A list object of results
 #'
@@ -90,7 +92,8 @@ executeDqChecks <- function(connectionDetails,
                             cdmVersion = "5.3",
                             tableCheckThresholdLoc = "default",
                             fieldCheckThresholdLoc = "default",
-                            conceptCheckThresholdLoc = "default") {
+                            conceptCheckThresholdLoc = "default",
+                            modulePaths = c()) {
   # Check input -------------------------------------------------------------------------------------------------------------------
   if (!any(class(connectionDetails) %in% c("connectionDetails", "ConnectionDetails"))) {
     stop("connectionDetails must be an object of class 'connectionDetails' or 'ConnectionDetails'.")
@@ -124,7 +127,8 @@ executeDqChecks <- function(connectionDetails,
   stopifnot(
     is.null(checkNames) | is.character(checkNames),
     is.character(checkSeverity),
-    is.null(tablesToExclude) | is.character(tablesToExclude)
+    is.null(tablesToExclude) | is.character(tablesToExclude),
+    is.null(modulePaths) | is.character(modulePaths)
   )
   stopifnot(is.character(cdmVersion))
 
@@ -224,6 +228,14 @@ executeDqChecks <- function(connectionDetails,
     checkThresholdLoc = conceptCheckThresholdLoc,
     defaultLoc = "OMOP_CDM_Concept_Level.csv"
   )
+
+  # add the checks of any modules ----------------------------------------------------------------------------
+  withModules <- .applyModules(modulePaths, checkDescriptionsDf, tableChecks, fieldChecks, conceptChecks)
+  checkDescriptionsDf <- withModules$checkDescriptions
+  tableChecks <- withModules$tableChecks
+  fieldChecks <- withModules$fieldChecks
+  conceptChecks <- withModules$conceptChecks
+
   .stopIfDuplicateConcepts(conceptChecks)
   # ensure we use only checks that are intended to be run -----------------------------------------
 
@@ -247,14 +259,18 @@ executeDqChecks <- function(connectionDetails,
 
   fieldChecks <- merge(x = fieldChecks, y = tableChecks[, c("cdmTableName", "schema", "measurePersonCompleteness")], by = "cdmTableName", all.x = TRUE)
 
+  # If no runForCohort specified, take value from measurePersonCompleteness.
+  # This indicates that the table contains a person_id that the cohort table can be joined on.
+  # A module may specify runForCohort for its own tables, in which case only the remaining rows are derived.
+  derivedRunForCohort <- ifelse(
+    fieldChecks$measurePersonCompleteness == 'Yes' | tolower(fieldChecks$cdmTableName) == 'person',
+    'Yes',
+    'No'
+  )
   if (!'runForCohort' %in% names(fieldChecks)) {
-    # If no runForCohort specified, take value from measurePersonCompleteness.
-    # This indicates that the table contains a person_id that the cohort table can be joined on.
-    fieldChecks$runForCohort <- ifelse(
-      fieldChecks$measurePersonCompleteness == 'Yes' | tolower(fieldChecks$cdmTableName) == 'person',
-      'Yes',
-      'No'
-    )
+    fieldChecks$runForCohort <- derivedRunForCohort
+  } else {
+    fieldChecks$runForCohort <- ifelse(is.na(fieldChecks$runForCohort), derivedRunForCohort, fieldChecks$runForCohort)
   }
 
   checksToInclude <- checkDescriptionsDf$checkName[sapply(checkDescriptionsDf$checkName, function(check) {

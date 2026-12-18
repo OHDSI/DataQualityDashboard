@@ -1,0 +1,7 @@
+{
+  "name": "gis",
+  "version": "0.1.0",
+  "description": "Example checks for the OMOP GIS extension tables (LOCATION_HISTORY, EXTERNAL_EXPOSURE).",
+  "maintainer": "DataQualityDashboard (example module)",
+  "minDqdVersion": "2.8.9"
+}

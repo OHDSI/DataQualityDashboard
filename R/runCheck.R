@@ -92,7 +92,17 @@
         unlist(columns, recursive = FALSE)
       )
 
-      sql <- do.call(SqlRender::loadRenderTranslateSql, params)
+      if (.isModuleCheck(checkDescription)) {
+        # Checks from a module read their SQL from the module's own folder rather than from the package
+        renderParams <- params[!names(params) %in% c("dbms", "sqlFilename", "packageName")]
+        sql <- do.call(
+          SqlRender::render,
+          c(list(sql = SqlRender::readSql(file.path(checkDescription$sqlDir, checkDescription$sqlFile))), renderParams)
+        )
+        sql <- SqlRender::translate(sql = sql, targetDialect = connectionDetails$dbms)
+      } else {
+        sql <- do.call(SqlRender::loadRenderTranslateSql, params)
+      }
 
       if (sqlOnly && sqlOnlyIncrementalInsert) {
         checkQuery <- .createSqlOnlyQueries(
@@ -139,4 +149,15 @@
     ParallelLogger::logWarn(paste0("Warning: Evaluation resulted in no checks: ", filterExpression))
     return(data.frame())
   }
+}
+
+#' Internal function to determine whether a check was added by a module
+#'
+#' @param checkDescription The description of the data quality check
+#'
+#' @return TRUE if the check's SQL lives in a module folder
+#'
+#' @keywords internal
+.isModuleCheck <- function(checkDescription) {
+  "sqlDir" %in% names(checkDescription) && !is.na(checkDescription$sqlDir)
 }

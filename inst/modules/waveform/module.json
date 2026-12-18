@@ -1,0 +1,7 @@
+{
+  "name": "waveform",
+  "version": "0.1.0",
+  "description": "Example checks for the OMOP Waveform extension tables (WAVEFORM_OCCURRENCE, WAVEFORM_REGISTRY, WAVEFORM_CHANNEL_METADATA, WAVEFORM_FEATURE).",
+  "maintainer": "DataQualityDashboard (example module)",
+  "minDqdVersion": "2.8.9"
+}
