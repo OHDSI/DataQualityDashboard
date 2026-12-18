@@ -27,6 +27,8 @@
 #'   execute.
 #' @param tablesToExclude Optional character vector containing CDM tables to
 #'   exclude.
+#' @param checkDescriptionLoc Location of the check description file, or
+#'   `"default"` to use the packaged description file.
 #' @param tableCheckThresholdLoc Location of the table level threshold file, or
 #'   `"default"` to use the packaged thresholds.
 #' @param fieldCheckThresholdLoc Location of the field level threshold file, or
@@ -49,7 +51,7 @@ createDqCheckConfig <- function(
     "DRUG_STRENGTH", "PACK_CONTENT", "CONCEPT_METADATA",
     "CONCEPT_RELATIONSHIP_METADATA"
   ),
-  checkDescription = "default",
+  checkDescriptionLoc = "default",
   tableCheckThresholdLoc = "default",
   fieldCheckThresholdLoc = "default",
   conceptCheckThresholdLoc = "default",
@@ -100,51 +102,6 @@ createDqCheckConfig <- function(
       call. = FALSE
     )
   }
-
-  # load Threshold CSVs ----------------------------------------------------------------------------------------
-  checkDescriptionsDf <- read_csv(
-    file = system.file(
-      "csv",
-      "OMOP_CDM_Check_Descriptions.csv",
-      package = "DataQualityDashboard"
-    )
-  )
-  checkDescriptionsDf <- as.data.frame(checkDescriptionsDf)
-
-  tableChecks <- .readThresholdFile(
-    checkThresholdLoc = tableCheckThresholdLoc,
-    defaultLoc = sprintf("OMOP_CDMv%s_Table_Level.csv", cdmVersion)
-  )
-
-  fieldChecks <- .readThresholdFile(
-    checkThresholdLoc = fieldCheckThresholdLoc,
-    defaultLoc = sprintf("OMOP_CDMv%s_Field_Level.csv", cdmVersion)
-  )
-
-  conceptChecks <- .readThresholdFile(
-    checkThresholdLoc = conceptCheckThresholdLoc,
-    defaultLoc = "OMOP_CDM_Concept_Level.csv"
-  )
-  .stopIfDuplicateConcepts(conceptChecks)
-  # ensure we use only checks that are intended to be run -----------------------------------------
-
-  if (length(tablesToExclude) > 0) {
-    tablesToExclude <- toupper(tablesToExclude)
-    ParallelLogger::logInfo(sprintf("CDM Tables skipped: %s", paste(tablesToExclude, collapse = ", ")))
-    tableChecks <- tableChecks[!tableChecks$cdmTableName %in% tablesToExclude, ]
-    fieldChecks <- fieldChecks[!fieldChecks$cdmTableName %in% tablesToExclude, ]
-    conceptChecks <- conceptChecks[!conceptChecks$cdmTableName %in% tablesToExclude, ]
-  }
-
-  ## remove offset from being checked as it is a reserved word in some databases
-  fieldChecks <- subset(fieldChecks, fieldChecks$cdmFieldName != "offset")
-
-  tableChecks <- dplyr::mutate(tableChecks, schema = dplyr::case_when(
-    schema == "CDM" ~ cdmDatabaseSchema,
-    schema == "VOCAB" ~ vocabDatabaseSchema,
-    schema == "COHORT" ~ cohortDatabaseSchema,
-    TRUE ~ cdmDatabaseSchema
-  ))
 
   structure(
     list(
