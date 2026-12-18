@@ -49,6 +49,9 @@ test_that("Execute all TABLE checks on Synthea/Eunomia", {
   )
 
   expect_true(nrow(results$CheckResults) > 0)
+  
+  sqlErrors <- stats::na.omit(results$CheckResults$error)
+  expect_length(sqlErrors, 0)
 })
 
 test_that("Execute FIELD checks on Synthea/Eunomia", {
@@ -73,6 +76,9 @@ test_that("Execute FIELD checks on Synthea/Eunomia", {
     }
   )
   expect_true(nrow(results$CheckResults) > 0)
+  
+  sqlErrors <- stats::na.omit(results$CheckResults$error)
+  expect_length(sqlErrors, 0)
 })
 
 test_that("Execute CONCEPT checks on Synthea/Eunomia", {
@@ -86,7 +92,7 @@ test_that("Execute CONCEPT checks on Synthea/Eunomia", {
       resultsDatabaseSchema = resultsDatabaseSchemaEunomia,
       cdmSourceName = "Eunomia",
       checkLevels = "CONCEPT",
-      conceptCheckThresholdLoc = unittest_5.3_concept_level_loc,
+      conceptCheckThresholdLoc = unittest_concept_level_loc,
       outputFolder = outputFolder,
       writeToTable = FALSE
     ),
@@ -97,6 +103,9 @@ test_that("Execute CONCEPT checks on Synthea/Eunomia", {
     }
   )
   expect_true(nrow(results$CheckResults) > 0)
+  
+  sqlErrors <- stats::na.omit(results$CheckResults$error)
+  expect_length(sqlErrors, 0)
 })
 
 test_that("Execute observation period overlap check", {
@@ -440,18 +449,80 @@ test_that("Check invalid cdm version", {
   outputFolder <- tempfile("dqd_")
   on.exit(unlink(outputFolder, recursive = TRUE))
 
+  for (badVersion in c("5.2.3.1", "5.6", "5.1", "5.2")) {
+    expect_error(
+      executeDqChecks(
+        connectionDetails = connectionDetailsEunomia,
+        resultsDatabaseSchema = resultsDatabaseSchemaEunomia,
+        cdmSourceName = "Eunomia",
+        checkNames = "measurePersonCompleteness",
+        outputFolder = outputFolder,
+        writeToTable = FALSE,
+        cdmVersion = badVersion
+      ),
+      regexp = "^cdmVersion must contain a version of the form '5.X'"
+    )
+  }
+})
+
+test_that("A clear error is raised when no checks are selected", {
+  testthat::skip_if_not_installed("Eunomia")
+  outputFolder <- tempfile("dqd_")
+  on.exit(unlink(outputFolder, recursive = TRUE))
+
+  # The only measureConditionEraCompleteness check runs on CONDITION_ERA, which is excluded
   expect_error(
     executeDqChecks(
       connectionDetails = connectionDetailsEunomia,
+      cdmDatabaseSchema = cdmDatabaseSchemaEunomia,
       resultsDatabaseSchema = resultsDatabaseSchemaEunomia,
       cdmSourceName = "Eunomia",
-      checkNames = "measurePersonCompleteness",
+      cdmVersion = "5.3",
+      checkNames = "measureConditionEraCompleteness",
+      tablesToExclude = c("CONDITION_ERA", "CONCEPT", "VOCABULARY"),
+      outputFolder = outputFolder,
+      writeToTable = FALSE
+    ),
+    regexp = "^No checks are available to run"
+  )
+})
+
+test_that("A clear error is raised when the concept level threshold file has duplicate concepts", {
+  testthat::skip_if_not_installed("Eunomia")
+  outputFolder <- tempfile("dqd_")
+  on.exit(unlink(outputFolder, recursive = TRUE))
+
+  conceptChecks <- read.csv(
+    system.file("csv", "OMOP_CDM_Concept_Level.csv", package = "DataQualityDashboard"),
+    stringsAsFactors = FALSE
+  )
+  unitRow <- conceptChecks[1, ]
+  unitRow$unitConceptId <- 8840
+  conceptCheckThresholdLoc <- tempfile(fileext = ".csv")
+  on.exit(unlink(conceptCheckThresholdLoc), add = TRUE)
+  write.csv(rbind(conceptChecks, unitRow), conceptCheckThresholdLoc, row.names = FALSE, na = "")
+
+  expect_error(
+    executeDqChecks(
+      connectionDetails = connectionDetailsEunomia,
+      cdmDatabaseSchema = cdmDatabaseSchemaEunomia,
+      resultsDatabaseSchema = resultsDatabaseSchemaEunomia,
+      cdmSourceName = "Eunomia",
+      cdmVersion = "5.3",
+      checkLevels = "CONCEPT",
       outputFolder = outputFolder,
       writeToTable = FALSE,
-      cdmVersion = "5.2.3.1"
+      conceptCheckThresholdLoc = conceptCheckThresholdLoc
     ),
-    regexp = "^cdmVersion must contain a version of the form '5.X'"
+    regexp = "^The concept level threshold file has more than one row"
   )
+})
+
+test_that("The vocabulary tables added in CDM v5.5 are excluded by default", {
+  defaultExclusions <- eval(formals(executeDqChecks)$tablesToExclude)
+  expect_true(all(
+    c("PACK_CONTENT", "CONCEPT_METADATA", "CONCEPT_RELATIONSHIP_METADATA") %in% defaultExclusions
+  ))
 })
 
 test_that("Execute DQ checks and write to table", {
@@ -629,7 +700,7 @@ test_that("Multiple cdm_source rows triggers warning.", {
   outputFolder <- tempfile("dqd_")
   on.exit(unlink(outputFolder, recursive = TRUE))
 
-  connectionDetailsEunomiaCS <- Eunomia::getEunomiaConnectionDetails()
+  connectionDetailsEunomiaCS <- getEunomia53ConnectionDetails()
   connection <- DatabaseConnector::connect(connectionDetailsEunomiaCS)
   on.exit(DatabaseConnector::disconnect(connection), add = TRUE)
   DatabaseConnector::renderTranslateExecuteSql(connection, "INSERT INTO @database_schema.cdm_source VALUES ('foo',NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL,NULL);", database_schema = cdmDatabaseSchemaEunomia)
@@ -663,7 +734,7 @@ test_that("Execute checks on Synthea/Eunomia to test new variable executionTimeS
       resultsDatabaseSchema = resultsDatabaseSchemaEunomia,
       cdmSourceName = "Eunomia",
       checkNames = "measurePersonCompleteness",
-      conceptCheckThresholdLoc = unittest_5.3_concept_level_loc,
+      conceptCheckThresholdLoc = unittest_concept_level_loc,
       outputFolder = outputFolder,
       writeToTable = FALSE
     ),
@@ -717,7 +788,9 @@ test_that("Execute a single DQ check on DuckDB", {
   # Get Eunomia database file in DuckDB format
   eunomiaDbPath <- Eunomia::getDatabaseFile(
     datasetName = "GiBleed",
-    dbms = "duckdb"
+    cdmVersion = "5.3",
+    dbms = "duckdb",
+    overwrite = FALSE
   )
 
   # Create DuckDB connection details using the Eunomia database file

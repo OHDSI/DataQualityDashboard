@@ -68,19 +68,33 @@ if (!identical(Sys.getenv("NOT_CRAN"), "true")) {
   DatabaseConnector::downloadJdbcDrivers("redshift", jdbcDriverFolder)
 }
 
+getEunomia53ConnectionDetails <- function() {
+  databaseFile <- Eunomia::getDatabaseFile(
+    datasetName = "GiBleed",
+    cdmVersion = "5.3",
+    dbms = "sqlite",
+    overwrite = FALSE
+  )
+
+  DatabaseConnector::createConnectionDetails(
+    dbms = "sqlite",
+    server = databaseFile
+  )
+}
+
 if (requireNamespace("Eunomia", quietly = TRUE)) {
-  connectionDetailsEunomia <- Eunomia::getEunomiaConnectionDetails()
+  connectionDetailsEunomia <- getEunomia53ConnectionDetails()
   cdmDatabaseSchemaEunomia <- "main"
   resultsDatabaseSchemaEunomia <- "main"
 
   # Separate connection details for NA tests, as this requires removing records
-  connectionDetailsEunomiaNaChecks <- Eunomia::getEunomiaConnectionDetails()
+  connectionDetailsEunomiaNaChecks <- getEunomia53ConnectionDetails()
 
   # Separate connection details for plausibleAfterBirth test
-  connectionDetailsPlausibleAfterBirth <- Eunomia::getEunomiaConnectionDetails()
+  connectionDetailsPlausibleAfterBirth <- getEunomia53ConnectionDetails()
 
   # Separate connection details for observation period overlap test
-  connectionDetailsEunomiaOverlap <- Eunomia::getEunomiaConnectionDetails()
+  connectionDetailsEunomiaOverlap <- getEunomia53ConnectionDetails()
 }
 
 # Helper function to verify database connection
@@ -106,9 +120,9 @@ verifyConnection <- function(connectionDetails) {
   )
 }
 
-unittest_5.3_concept_level_loc <- test_path(
+unittest_concept_level_loc <- test_path(
   "inst",
-  "unittest_OMOP_CDMv5.3_Concept_Level.csv"
+  "unittest_OMOP_CDM_Concept_Level.csv"
 )
 
 long_OMOP_CDMv5.3_Table_Level <- test_path(

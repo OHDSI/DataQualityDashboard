@@ -54,6 +54,31 @@
   return(result)
 }
 
+#' Internal function to stop when the concept level threshold file has more than one row for a concept
+#'
+#' @param conceptChecks A dataframe containing the concept level thresholds
+#'
+#' @noRd
+#' @keywords internal
+.stopIfDuplicateConcepts <- function(conceptChecks) {
+  keys <- paste(
+    toupper(conceptChecks$cdmTableName),
+    toupper(conceptChecks$cdmFieldName),
+    conceptChecks$conceptId,
+    sep = " / "
+  )
+  duplicates <- unique(keys[duplicated(keys)])
+  if (length(duplicates) > 0) {
+    stop(paste(
+      "The concept level threshold file has more than one row for the same",
+      "cdmTableName, cdmFieldName and conceptId.",
+      "Rows that differ only in unitConceptId also count.",
+      "Keep one row for each of:",
+      paste(duplicates, collapse = ", ")
+    ))
+  }
+}
+
 #' Internal function to determine a thresholds object is in long format
 #'
 #' @param thresholds The thresholds object

@@ -31,7 +31,7 @@ connectionDetails <- DatabaseConnector::createConnectionDetails(
 cdmDatabaseSchema <- "yourCdmSchema" # the fully qualified database schema name of the CDM
 resultsDatabaseSchema <- "yourResultsSchema" # the fully qualified database schema name of the results schema (that you can write to)
 cdmSourceName <- "Your CDM Source" # a human readable name for your CDM source
-cdmVersion <- "5.4" # the CDM version you are targetting. Currently supports 5.2, 5.3, and 5.4
+cdmVersion <- "5.4" # the CDM version you are targetting. Currently supports 5.3, 5.4, and 5.5
 
 # determine how many threads (concurrent SQL sessions) to use ----------------------------------------
 numThreads <- 1 # on Redshift, 3 seems to work well
@@ -84,7 +84,7 @@ csvFile <- "" # only needed if writeToCsv is set to TRUE
 checkLevels <- c("TABLE", "FIELD", "CONCEPT")
 
 # which DQ checks to run? ------------------------------------
-checkNames <- c() # Names can be found in inst/csv/OMOP_CDM_v5.3_Check_Descriptions.csv
+checkNames <- c() # Names can be found in inst/csv/OMOP_CDM_Check_Descriptions.csv
 
 # want to EXCLUDE a pre-specified list of checks? run the following code:
 #
