@@ -6,6 +6,7 @@
 \usage{
 .runCheck(
   checkDescription,
+  checkSqlLoc,
   tableChecks,
   fieldChecks,
   conceptChecks,
@@ -26,6 +27,8 @@
 }
 \arguments{
 \item{checkDescription}{The description of the data quality check}
+
+\item{checkSqlLoc}{The location of the SQL files for the check}
 
 \item{tableChecks}{A dataframe containing the table checks}
 
