@@ -22,7 +22,7 @@ With a few exceptions, the 20+ checks in the Data Quality Dashboard are generic 
 
 However, the threshold file is not well suited for editing and maintenance in the current wide format.
 
-Sincd DQD v2.x, `executeDqChecks` can also take a long-format threshold files for the extension tables and fields, pivots them to wide-format, and then runs the DQD using those thresholds.
+Since DQD v3, `executeDqChecks` can also take a long-format threshold files for the extension tables and fields, pivots them to wide-format, and then runs the DQD using those thresholds.
 This allows users to maintain their threshold files in a more user-friendly format and run the DQD on their extensions without needing to modify the package source code.
 
 ## Usage
@@ -111,7 +111,7 @@ results <- DataQualityDashboard::executeDqChecks(
   connectionDetails = connectionDetailsEunomia,
   cdmDatabaseSchema = 'main',
   resultsDatabaseSchema = 'main',
-  cdmSourceName = 'Eunomia+',
+  cdmSourceName = 'MyTest',
   outputFolder = tempdir(),
   tableCheckThresholdLoc = tableLevelLoc,
   fieldCheckThresholdLoc = fieldLevelLoc,
@@ -128,6 +128,7 @@ results$CheckResults |>
 ## Implementation notes
  - In contrast to the regular threshold files, you cannot specify in which schema each table can be found (CDM, VOCAB or COHORT).
    All tables are expected in the `cdmDatabaseSchema`.
+ - `executeDqChecks` will detect the format of the threshold files by looking for the 'checkName' column. If this column is present, a long format will be assumed and it will be transformed to wide format after reading the file. See 'readThresholdFile.R'.
  - The `cdmTable` check has to be made explicit by listing all tables with `cdmTable` check name. For field level thresholds, the `cdmField` can be specified but is also added implicitly if field has other check listed. Both the `cdmTable` and `cdmField` checks can be assigned a threshold value in the long format, but this is ignored.
  - The processer checks if all tables in field-level are in table-level. And all fields in concept-level are in field-level file. If not, an error is thrown.
  - For testing, the default thresholds were transformed to the long format using [`extras/thresholdWideToLong.R`](extras/thresholdWideToLong.R)
