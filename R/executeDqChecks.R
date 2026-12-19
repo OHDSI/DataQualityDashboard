@@ -45,9 +45,12 @@
 #'                                  CONCEPT_METADATA, CONCEPT_RELATIONSHIP_METADATA, and PACK_CONTENT tables added in CDM v5.5.
 #' @param cdmVersion                The CDM version to target for the data source. Options are "5.3", "5.4", or "5.5". By default, "5.3" is used.
 #' @param tableCheckThresholdLoc    The location of the threshold file for evaluating the table checks. If not specified the default thresholds will be applied.
+#'                                  Supports both original wide, 'by-table', and the long, 'by-check', threshold table.
 #' @param fieldCheckThresholdLoc    The location of the threshold file for evaluating the field checks. If not specified the default thresholds will be applied.
+#'                                  Supports both original wide, 'by-field', and the long, 'by-check', threshold table.
 #' @param conceptCheckThresholdLoc  The location of the threshold file for evaluating the concept checks. If not specified the default thresholds will be applied.
-#'
+#'                                  Supports both original wide, 'by-concept', and the long, 'by-check', threshold table.
+#' 
 #' @return A list object of results
 #'
 #' @importFrom magrittr %>%
@@ -206,7 +209,8 @@ executeDqChecks <- function(connectionDetails,
       "csv",
       "OMOP_CDM_Check_Descriptions.csv",
       package = "DataQualityDashboard"
-    )
+    ),
+    show_col_types = FALSE
   )
   checkDescriptionsDf <- as.data.frame(checkDescriptionsDf)
 
