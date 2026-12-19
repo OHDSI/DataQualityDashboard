@@ -7,14 +7,9 @@ This release adds support for OMOP CDM v5.5, drops support for OMOP CDM v5.2, co
 
 ### CDM v5.5 support
 
-`cdmVersion = "5.5"` is now accepted, backed by new `OMOP_CDMv5.5_Table_Level.csv`, `OMOP_CDMv5.5_Field_Level.csv`, and `OMOP_CDMv5.5_Check_Descriptions.csv` threshold files. The v5.5 files are a superset of the v5.4 files, covering the 24 fields and 3 tables that CDM v5.5 adds:
+`cdmVersion = "5.5"` is now accepted, backed by new `OMOP_CDMv5.5_Table_Level.csv`, `OMOP_CDMv5.5_Field_Level.csv` threshold files. The v5.5 files are a superset of the v5.4 files, covering [the 24 fields and 3 tables that CDM v5.5 adds](https://ohdsi.github.io/CommonDataModel/cdm55Changes.html).
 
-- New fields on existing tables: `MEASUREMENT.value_as_source_concept_id`, `OBSERVATION.value_as_source_concept_id`, `OBSERVATION.unit_source_concept_id`, `OBSERVATION.value_as_date`, `SPECIMEN.visit_occurrence_id`, `SPECIMEN.visit_detail_id`, and `CDM_SOURCE.cdm_release_identifier`
-- New vocabulary tables `PACK_CONTENT`, `CONCEPT_METADATA`, and `CONCEPT_RELATIONSHIP_METADATA`, which have been **added to the default `tablesToExclude`** alongside the other vocabulary tables. Pass your own `tablesToExclude` to run checks on them
-
-Aside from these additions, the v5.5 files carry over the v5.4 thresholds unchanged.
-
-Note that `OBSERVATION.value_as_date` records an observation *value* rather than an event date, so the temporal plausibility checks (`plausibleAfterBirth`, `plausibleBeforeDeath`, `plausibleValueLow`/`High`) are disabled for it by default to avoid false positives on legitimately out-of-lifespan values.
+Note that `observation.value_as_date` records an observation *value* rather than an event date, so the temporal plausibility checks (`plausibleAfterBirth`, `plausibleBeforeDeath`, `plausibleValueLow`/`High`) are disabled for it by default to avoid false positives on legitimately out-of-lifespan values.
 
 ### Refreshed CDM documentation columns
 
@@ -29,8 +24,8 @@ The CDM documentation columns in the v5.3, v5.4, and v5.5 threshold files have b
 
 ### Bugfixes
 
-- `executeDqChecks` now stops with a clear error before running any check when the selected options leave no checks to run (e.g. when `tablesToExclude` excludes every table a requested check runs on). Previously it ran the checks and then failed with the cryptic error `replacement has 1 row, data has 0`
 - `plausibleUnitConceptIds` no longer accepts units that cannot express the measurand: picogram for MCHC [Mass/volume] (3009744), international unit per liter for Urate [Mass/volume] (3037556), and international unit per liter and millimole per mole for Hemoglobin A1c [Mass/volume] (3034639). Micromole per liter is now accepted for Urate [Mass/volume] (#725)
+- `executeDqChecks` and `reEvaluateThresholds` now stop at the start with a clear error when the concept level threshold file has more than one row for the same `cdmTableName`, `cdmFieldName` and `conceptId`. Previously such a file could stop `executeDqChecks` after all checks had executed, with the error `replacement has 2 rows, data has 1`. The concept level files of earlier releases, such as 2.9.1, have unit-specific rows for 4 OBSERVATION concepts that only removed checks use. Delete those rows from a custom file that is based on them
 
 # DataQualityDashboard 2.8.9 <small class="text-muted">2026-05-17</small>
 This release contains fixes to testthat to comply with CRAN policies.
