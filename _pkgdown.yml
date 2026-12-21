@@ -46,6 +46,8 @@ navbar:
         href: articles/AddNewCheck.html
       - text: DQD for Cohorts
         href: articles/DqdForCohorts.html
+      - text: Custom Modules (Extension Tables)
+        href: articles/CustomModules.html
       - text: SQL-only Mode
         href: articles/SqlOnly.html
     checks:

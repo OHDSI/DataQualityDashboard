@@ -33,7 +33,8 @@ executeDqChecks(
   cdmVersion = "5.3",
   tableCheckThresholdLoc = "default",
   fieldCheckThresholdLoc = "default",
-  conceptCheckThresholdLoc = "default"
+  conceptCheckThresholdLoc = "default",
+  modulePaths = c()
 )
 }
 \arguments{
@@ -92,6 +93,9 @@ CONCEPT_METADATA, CONCEPT_RELATIONSHIP_METADATA, and PACK_CONTENT tables added i
 \item{fieldCheckThresholdLoc}{The location of the threshold file for evaluating the field checks. If not specified the default thresholds will be applied.}
 
 \item{conceptCheckThresholdLoc}{The location of the threshold file for evaluating the concept checks. If not specified the default thresholds will be applied.}
+
+\item{modulePaths}{(OPTIONAL) Paths to module directories that add checks for additional tables or contexts without modifying the package.
+The name of a bundled module (e.g. "waveform" or "gis") can be given instead of a path. See \code{vignette("CustomModules")}.}
 }
 \value{
 A list object of results

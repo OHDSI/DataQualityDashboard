@@ -11,7 +11,8 @@ reEvaluateThresholds(
   tableCheckThresholdLoc = "default",
   fieldCheckThresholdLoc = "default",
   conceptCheckThresholdLoc = "default",
-  cdmVersion = "5.3"
+  cdmVersion = "5.3",
+  modulePaths = c()
 )
 }
 \arguments{
@@ -28,6 +29,9 @@ reEvaluateThresholds(
 \item{conceptCheckThresholdLoc}{The location of the threshold file for evaluating the concept checks. If not specified the default thresholds will be applied.}
 
 \item{cdmVersion}{The CDM version to target for the data source. By default, 5.3 is used.}
+
+\item{modulePaths}{(OPTIONAL) Paths to module directories (or names of bundled modules) that were used to produce the results,
+so that the thresholds of their checks are re-evaluated too. See \code{vignette("CustomModules")}.}
 }
 \value{
 A list containing the re-evaluated DQD results

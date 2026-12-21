@@ -8,7 +8,8 @@ listDqChecks(
   cdmVersion = "5.3",
   tableCheckThresholdLoc = "default",
   fieldCheckThresholdLoc = "default",
-  conceptCheckThresholdLoc = "default"
+  conceptCheckThresholdLoc = "default",
+  modulePaths = c()
 )
 }
 \arguments{
@@ -19,6 +20,8 @@ listDqChecks(
 \item{fieldCheckThresholdLoc}{The location of the threshold file for evaluating the field checks. If not specified the default thresholds will be applied.}
 
 \item{conceptCheckThresholdLoc}{The location of the threshold file for evaluating the concept checks. If not specified the default thresholds will be applied.}
+
+\item{modulePaths}{(OPTIONAL) Paths to module directories (or names of bundled modules) whose checks should be included in the list. See \code{vignette("CustomModules")}.}
 }
 \value{
 A list containing check descriptions, table checks, field checks, and concept checks
