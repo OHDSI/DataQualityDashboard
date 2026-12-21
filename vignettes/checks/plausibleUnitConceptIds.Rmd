@@ -67,3 +67,18 @@ Ensure that all units available in the source data are being pulled into the CDM
 ### Data Users
 
 It is generally not recommended to use measurements with implausible units in analyses as it is impossible to determine whether the unit is wrong; the value is wrong; and/or the measurement code is wrong in the source data.  If a measurement is missing a `unit_concept_id` due to an ETL issue, and the `unit_source_value` or `unit_source_concept_id` is available, you can utilize these values to perform your analysis.  If `unit_source_value` and `unit_source_concept_id` are missing, you may consider consulting with your data provider as to if and when you may be able to infer what the missing unit should be. 
+
+## Check definition changelog
+
+Changes to this check definition that may affect the comparability of results over time:
+
+| DQD Version | Change |
+|---|---|
+| 2.0.0 | Check introduced, identifying records with invalid `unit_concept_id`s by `measurement_concept_id` |
+| 2.4.0 | Unit concept 9117 replaced with 720870 and deprecated unit concepts 9258 and 9259 removed from the plausible unit lists |
+| 2.6.0 | Number of measurements checked reduced; lists of plausible units re-reviewed and updated |
+| 2.6.2 | Missing legitimate units added to the plausible unit lists |
+| 2.7.0 | Missing plausible units added; filter limiting the check to rows with a non-NULL `value_as_number` removed; check limited to rows with a non-zero unit or a missing unit |
+| 2.8.1 | Missing plausible units added |
+| 2.8.3 | Missing plausible units added |
+| 2.8.7 | More missing plausible units added |
