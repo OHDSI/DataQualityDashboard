@@ -74,17 +74,16 @@ test_that("Not Applicable status Table Empty", {
   expect_true(all(r$notApplicable == 1))
 })
 
-test_that("Not Applicable status when a measureValueCompleteness check errors", {
-  testthat::skip_if_not_installed("Eunomia")
+# Runs the checks with VISIT_OCCURRENCE.ADMITTING_SOURCE_VALUE renamed, so the
+# measureValueCompleteness check of that field errors and has no denominator
+runWithErroredCompletenessCheck <- function() {
   outputFolder <- tempfile("dqd_")
   on.exit(unlink(outputFolder, recursive = TRUE))
 
-  # Give a field its CDM v5.4 name, as in a v5.4 database checked as v5.3:
-  # the checks of the field then error and have no denominator
   connection <- DatabaseConnector::connect(connectionDetailsEunomiaNaChecks)
   on.exit(DatabaseConnector::disconnect(connection), add = TRUE)
-  DatabaseConnector::executeSql(connection, "ALTER TABLE VISIT_OCCURRENCE RENAME COLUMN ADMITTING_SOURCE_VALUE TO ADMITTED_FROM_SOURCE_VALUE;")
-  on.exit(DatabaseConnector::executeSql(connection, "ALTER TABLE VISIT_OCCURRENCE RENAME COLUMN ADMITTED_FROM_SOURCE_VALUE TO ADMITTING_SOURCE_VALUE;"), add = TRUE, after = FALSE)
+  DatabaseConnector::executeSql(connection, "ALTER TABLE VISIT_OCCURRENCE RENAME COLUMN ADMITTING_SOURCE_VALUE TO BAD_COLUMN_NAME;")
+  on.exit(DatabaseConnector::executeSql(connection, "ALTER TABLE VISIT_OCCURRENCE RENAME COLUMN BAD_COLUMN_NAME TO ADMITTING_SOURCE_VALUE;"), add = TRUE, after = FALSE)
 
   results <- withCallingHandlers(
     executeDqChecks(
@@ -104,9 +103,12 @@ test_that("Not Applicable status when a measureValueCompleteness check errors", 
       }
     }
   )
+  results$CheckResults
+}
 
-  r <- results$CheckResults
-  expect_false(any(duplicated(r$checkId)))
+test_that("Not Applicable status when a measureValueCompleteness check errors", {
+  r <- runWithErroredCompletenessCheck()
+
   errored <- r[r$checkName == "measureValueCompleteness" & r$cdmTableName == "VISIT_OCCURRENCE" &
     r$cdmFieldName == "ADMITTING_SOURCE_VALUE", ]
   expect_equal(errored$isError, 1)
@@ -114,6 +116,12 @@ test_that("Not Applicable status when a measureValueCompleteness check errors", 
   populated <- r[r$checkName == "measureValueCompleteness" & r$cdmTableName == "VISIT_OCCURRENCE" &
     r$cdmFieldName == "VISIT_OCCURRENCE_ID", ]
   expect_equal(populated$notApplicable, 0)
+})
+
+test_that("An errored measureValueCompleteness check does not duplicate checks", {
+  r <- runWithErroredCompletenessCheck()
+
+  expect_false(any(duplicated(r$checkId)))
 })
 
 test_that("measureConditionEraCompleteness Not Applicable if condition_occurrence empty", {
