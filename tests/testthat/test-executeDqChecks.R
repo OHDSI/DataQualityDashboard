@@ -12,7 +12,9 @@ test_that("Execute a single DQ check on Synthea/Eunomia", {
       cdmDatabaseSchema = cdmDatabaseSchemaEunomia,
       resultsDatabaseSchema = resultsDatabaseSchemaEunomia,
       cdmSourceName = "Eunomia",
-      checkNames = "measurePersonCompleteness",
+      checkConfig = DataQualityDashboard::createDqCheckConfig(
+        checkNames = "measurePersonCompleteness"
+      ),
       outputFolder = outputFolder,
       writeToTable = FALSE
     ),
