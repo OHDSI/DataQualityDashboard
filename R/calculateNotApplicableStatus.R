@@ -132,9 +132,11 @@
 
   # Look up empty tables and add variable tableIsEmpty to checkResults
   # One row per table: table is empty if any measureValueCompleteness check has numDenominatorRows == 0
+  # A check that errored has no denominator, so it would add a second row for its table
   emptyTables <- checkResults %>%
     dplyr::filter(
-      .data$checkName == "measureValueCompleteness"
+      .data$checkName == "measureValueCompleteness",
+      !is.na(.data$numDenominatorRows)
     ) %>%
     dplyr::mutate(
       .data$cdmTableName,
