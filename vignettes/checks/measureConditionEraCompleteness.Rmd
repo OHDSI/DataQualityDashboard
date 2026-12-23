@@ -58,3 +58,12 @@ In both cases it is advised to truncate the `CONDITION_ERA` table and rerun the 
 
 ### Data Users
 The `CONDITION_ERA` table might seem to contain redundant information, as for most uses the `CONDITION_OCCURRENCE` table can be used. However, tools like FeatureExtraction use condition eras to build some covariates and network studies might use cohorts that are based on condition eras. It is therefore important that the `CONDITION_ERA` table is fully populated and captures the same persons as in condition occurrence. 
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 2.0 | Check introduced. |
+| 2.6.1 | Based Not Applicable status on a missing or empty `CONDITION_OCCURRENCE` table ([#526](https://github.com/OHDSI/DataQualityDashboard/issues/526)). |
+| 2.7 | Limited the numerator and denominator to people with at least one nonzero `condition_concept_id` ([#493](https://github.com/OHDSI/DataQualityDashboard/issues/493)). |
+| 2.8.7 | Treated unknown `CONDITION_OCCURRENCE` missing-table and empty-table flags as false when assigning Not Applicable status ([#651](https://github.com/OHDSI/DataQualityDashboard/issues/651)). |

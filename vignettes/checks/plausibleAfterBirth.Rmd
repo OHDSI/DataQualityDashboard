@@ -101,3 +101,10 @@ As above, if the number of failing records is high, it is recommended to investi
 
 ### Data Users
 For most studies, violating records will have limited impact on data use. However, this check should be especially considered for studies involving neonatals and/or pregnancy.
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 2.6 | Check introduced. |
+| 2.7 | Cast `person.birth_datetime` to `DATE` before comparing it with the event date ([#561](https://github.com/OHDSI/DataQualityDashboard/issues/561)). |

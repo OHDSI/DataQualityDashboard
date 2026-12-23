@@ -64,3 +64,13 @@ This check informs you of the level of missing data in each column of the CDM.  
 The interpretation of a check failure on a non-required column will depend on the context.  In some cases, the threshold for this check will have been very deliberately set, and any failure should be cause for concern unless justified and explained by your ETL provider.  In other cases, even if the check fails it may not be worrisome if the check result is in line with your expectations given the source of the data.  When in doubt, utilize the inspection query above to ensure you can explain the missing values. 
 
 Of course, if there is a failure on a non-required field you know that you will not need in your analysis (for example, missing drug quantity in an analysis not utilizing drug data), the check failure may be safely ignored. 
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 1.0 | Check introduced. |
+| 2.0 | Excluded `NOTE_NLP.offset` in CDM 5.2 and 5.3 ([#219](https://github.com/OHDSI/DataQualityDashboard/issues/219)). |
+| 2.2 | Added all seven `DEATH` fields for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.4 | Aligned CDM 5.4 thresholds with field requirements (0% for required fields, 100% for optional fields). Lowered `DEATH.person_id` and `DEATH.death_date` to 0% in CDM 5.2 and 5.3 ([#319](https://github.com/OHDSI/DataQualityDashboard/issues/319)). |
+| 2.7 | Enabled checks on CDM 5.4 cohort and vocabulary fields ([PR #613](https://github.com/OHDSI/DataQualityDashboard/pull/613)). |

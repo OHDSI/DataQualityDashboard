@@ -73,3 +73,13 @@ As above, mapping or binding logic needs to be amended in your ETL in order to r
 
 ### Data Users
 Few options are available to correct this error without amending the ETL code that populated your OMOP CDM. If a limited proportion of rows are impacted, you could consider dropping them from your database; however, do so at your own risk and only if you are confident that doing so will not have a significant impact on the downstream use cases of your CDM. A less aggressive approach could be to retain the affected rows and document the scope of their impact (in order to resolve the check failure, nullable values can be set to NULL and non-nullable concept ID values to 0). However, it is strongly recommended to pursue resolution further upstream in the ETL.
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 1.0 | Check introduced. |
+| 1.1 | Skipped keys referencing an excluded table ([#116](https://github.com/OHDSI/DataQualityDashboard/issues/116)). |
+| 1.4 | Removed `PAYER_PLAN_PERIOD.payer_plan_period_id` in CDM 5.2 and 5.3 and `COST.paid_patient_copay` in CDM 5.3 ([#63](https://github.com/OHDSI/DataQualityDashboard/issues/63), [#64](https://github.com/OHDSI/DataQualityDashboard/issues/64)). |
+| 2.0 | Included keys referencing an excluded table when the referencing table was included ([#342](https://github.com/OHDSI/DataQualityDashboard/issues/342)). |
+| 2.2 | Added the four `DEATH` foreign keys for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |

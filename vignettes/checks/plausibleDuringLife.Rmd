@@ -1,0 +1,26 @@
+---
+title: "plausibleDuringLife"
+output: html_document
+---
+
+**Deprecated** and replaced by [plausibleBeforeDeath](plausibleBeforeDeath.html).
+
+## Summary
+
+**Level**: FIELD\
+**Context**: Verification\
+**Category**: Plausibility\
+**Subcategory**: Temporal\
+**Severity**:  Characterization &#10004;
+
+
+## Description
+The number and percent of records with a date value in the @cdmFieldName field of the @cdmTableName table that occurs after death.
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 1.0 | Check introduced. |
+| 1.1 | Cast event and death values to `DATE` for the 60-day comparison ([#92](https://github.com/OHDSI/DataQualityDashboard/issues/92)). |
+| 2.6 | Introduced `plausibleBeforeDeath` to replace this check. Added warning for users that this check will be deprecated. |

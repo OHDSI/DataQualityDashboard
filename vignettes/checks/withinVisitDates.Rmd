@@ -65,3 +65,9 @@ If the failure percentage of withinVisitDates is high, a data user should be car
 Make sure to understand why this check fails. Specifically, be careful when using such data in outcomes research. Without specific dates for an event, it is challenging to determine if an adverse event occurred after a drug exposure, for example.  
 
 Note that this check specifically compares event dates to `VISIT_OCCURRENCE` dates. There is no equivalent check for `VISIT_DETAIL` that verifies whether the event date is within (a week of) the visit detail start and end dates. 
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 2.0 | Check introduced. |

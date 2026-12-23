@@ -164,7 +164,7 @@
       </ul>
 <ul class="nav navbar-nav navbar-right">
 <li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/DataQualityDashboard/" class="external-link">
@@ -189,7 +189,7 @@
                         <h4 data-toc-skip class="author">Stephanie Hong,
 Katy Sadowski</h4>
             
-            <h4 data-toc-skip class="date">2026-10-17</h4>
+            <h4 data-toc-skip class="date">2026-12-23</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/OHDSI/DataQualityDashboard/blob/HEAD/vignettes/checks/isStandardValidConcept.Rmd" class="external-link"><code>vignettes/checks/isStandardValidConcept.Rmd</code></a></small>
       <div class="hidden name"><code>isStandardValidConcept.Rmd</code></div>
@@ -313,6 +313,41 @@ failures as there could potentially be deeper issues with the ETL
 concept mapping process that need to be fixed.</p>
 </div>
 </div>
+<div class="section level2">
+<h2 id="check-definition-changelog">Check definition changelog<a class="anchor" aria-label="anchor" href="#check-definition-changelog"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>DQD Version</th>
+<th>Change</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>Check introduced.</td>
+</tr>
+<tr class="even">
+<td>2.2</td>
+<td>Added <code>DEATH.cause_concept_id</code> and
+<code>DEATH.death_type_concept_id</code> for CDM 5.2 and 5.3 (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/312" class="external-link">#312</a>).</td>
+</tr>
+<tr class="odd">
+<td>2.7</td>
+<td>Excluded NULL concept IDs from the denominator (<a href="https://github.com/OHDSI/DataQualityDashboard/pull/618" class="external-link">PR
+#618</a>).</td>
+</tr>
+<tr class="even">
+<td>2.8</td>
+<td>Flagged nonzero concept IDs with a NULL
+<code>standard_concept</code> value (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/626" class="external-link">#626</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
   </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
@@ -330,7 +365,7 @@ concept mapping process that need to be fixed.</p>
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.2.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
       </footer>

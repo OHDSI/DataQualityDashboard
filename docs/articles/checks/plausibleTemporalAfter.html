@@ -164,7 +164,7 @@
       </ul>
 <ul class="nav navbar-nav navbar-right">
 <li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/DataQualityDashboard/" class="external-link">
@@ -188,7 +188,7 @@
       <h1 data-toc-skip>plausibleTemporalAfter</h1>
                         <h4 data-toc-skip class="author"></h4>
             
-            <h4 data-toc-skip class="date">2026-10-17</h4>
+            <h4 data-toc-skip class="date">2026-12-23</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/OHDSI/DataQualityDashboard/blob/HEAD/vignettes/checks/plausibleTemporalAfter.Rmd" class="external-link"><code>vignettes/checks/plausibleTemporalAfter.Rmd</code></a></small>
       <div class="hidden name"><code>plausibleTemporalAfter.Rmd</code></div>
@@ -197,10 +197,12 @@
 
     
     
+<p><strong>Deprecated</strong> and replaced by <a href="checks/plausibleStartBeforeEnd.html">plausibleStartBeforeEnd</a>
+and <a href="checks/plausibleAfterBirth.html">plausibleAfterBirth</a>.</p>
 <div class="section level2">
 <h2 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
 </h2>
-<p><strong>Level</strong>: FIELD<br><strong>Context</strong>: Verification<br><strong>Category</strong>: Plausibility<br><strong>Subcategory</strong>: Temporal<br><strong>Severity</strong>:</p>
+<p><strong>Level</strong>: FIELD<br><strong>Context</strong>: Verification<br><strong>Category</strong>: Plausibility<br><strong>Subcategory</strong>: Temporal<br><strong>Severity</strong>: CDM convention ⚠<br></p>
 </div>
 <div class="section level2">
 <h2 id="description">Description<a class="anchor" aria-label="anchor" href="#description"></a>
@@ -211,37 +213,49 @@ of the <span class="citation">@plausibleTemporalAfterTableName</span>
 table.</p>
 </div>
 <div class="section level2">
-<h2 id="definition">Definition<a class="anchor" aria-label="anchor" href="#definition"></a>
+<h2 id="check-definition-changelog">Check definition changelog<a class="anchor" aria-label="anchor" href="#check-definition-changelog"></a>
 </h2>
-<ul>
-<li>
-<em>Numerator</em>:</li>
-<li>
-<em>Denominator</em>:</li>
-<li>
-<em>Related CDM Convention(s)</em>:</li>
-<li>
-<em>CDM Fields/Tables</em>:</li>
-<li>
-<em>Default Threshold Value</em>:</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="user-guidance">User Guidance<a class="anchor" aria-label="anchor" href="#user-guidance"></a>
-</h2>
-<div class="section level3">
-<h3 id="violated-rows-query">Violated rows query<a class="anchor" aria-label="anchor" href="#violated-rows-query"></a>
-</h3>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sql"><code class="sourceCode sql"></code></pre></div>
-</div>
-<div class="section level3">
-<h3 id="etl-developers">ETL Developers<a class="anchor" aria-label="anchor" href="#etl-developers"></a>
-</h3>
-</div>
-<div class="section level3">
-<h3 id="data-users">Data Users<a class="anchor" aria-label="anchor" href="#data-users"></a>
-</h3>
-</div>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>DQD Version</th>
+<th>Change</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>Check introduced.</td>
+</tr>
+<tr class="even">
+<td>1.2</td>
+<td>Enabled the configured temporal comparisons in CDM 5.2 and 5.3 (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/164" class="external-link">#164</a>).</td>
+</tr>
+<tr class="odd">
+<td>1.4</td>
+<td>Compared <code>VISIT_DETAIL</code> end dates and datetimes with the
+corresponding start fields in <code>VISIT_DETAIL</code> for CDM 5.3 (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/199" class="external-link">#199</a>).</td>
+</tr>
+<tr class="even">
+<td>2.0</td>
+<td>Used June 1 of <code>year_of_birth</code> when
+<code>birth_datetime</code> was missing (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/244" class="external-link">#244</a>).</td>
+</tr>
+<tr class="odd">
+<td>2.2</td>
+<td>Added <code>DEATH.death_date</code> and
+<code>DEATH.death_datetime</code> for CDM 5.2 and 5.3 (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/312" class="external-link">#312</a>).</td>
+</tr>
+<tr class="even">
+<td>2.6</td>
+<td>Introduced <code>plausibleStartBeforeEnd</code> and
+<code>plausibleAfterBirth</code> to replace this check. Added warning
+for users that this check will be deprecated.</td>
+</tr>
+</tbody>
+</table>
 </div>
   </div>
 
@@ -260,7 +274,7 @@ table.</p>
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.2.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
       </footer>

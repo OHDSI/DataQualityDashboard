@@ -25,6 +25,8 @@
 <url><loc>https://ohdsi.github.io/DataQualityDashboard/articles/checks/measureValueCompleteness.html</loc></url>
 <url><loc>https://ohdsi.github.io/DataQualityDashboard/articles/checks/plausibleAfterBirth.html</loc></url>
 <url><loc>https://ohdsi.github.io/DataQualityDashboard/articles/checks/plausibleBeforeDeath.html</loc></url>
+<url><loc>https://ohdsi.github.io/DataQualityDashboard/articles/checks/plausibleDuringLife.html</loc></url>
+<url><loc>https://ohdsi.github.io/DataQualityDashboard/articles/checks/plausibleGender.html</loc></url>
 <url><loc>https://ohdsi.github.io/DataQualityDashboard/articles/checks/plausibleGenderUseDescendants.html</loc></url>
 <url><loc>https://ohdsi.github.io/DataQualityDashboard/articles/checks/plausibleStartBeforeEnd.html</loc></url>
 <url><loc>https://ohdsi.github.io/DataQualityDashboard/articles/checks/plausibleTemporalAfter.html</loc></url>

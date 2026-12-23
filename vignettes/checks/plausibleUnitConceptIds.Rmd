@@ -67,3 +67,17 @@ Ensure that all units available in the source data are being pulled into the CDM
 ### Data Users
 
 It is generally not recommended to use measurements with implausible units in analyses as it is impossible to determine whether the unit is wrong; the value is wrong; and/or the measurement code is wrong in the source data.  If a measurement is missing a `unit_concept_id` due to an ETL issue, and the `unit_source_value` or `unit_source_concept_id` is available, you can utilize these values to perform your analysis.  If `unit_source_value` and `unit_source_concept_id` are missing, you may consider consulting with your data provider as to if and when you may be able to infer what the missing unit should be. 
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 2.0 | Check introduced. |
+| 2.4 | Removed or replaced non-standard units ([#420](https://github.com/OHDSI/DataQualityDashboard/issues/420)). |
+| 2.6 | Reduced the configured measurements and revised their unit lists. Removed the `unit_source_value` requirement and used `-1` for a missing unit ([PR #524](https://github.com/OHDSI/DataQualityDashboard/pull/524), [#415](https://github.com/OHDSI/DataQualityDashboard/issues/415)). |
+| 2.6.2 | Added missing units for 21 measurements ([#570](https://github.com/OHDSI/DataQualityDashboard/issues/570)). |
+| 2.7 | Added missing units for 7 measurements; filter limiting the check to rows with a non-NULL `value_as_number` removed; check limited to rows with a non-zero unit or a missing unit ([#602](https://github.com/OHDSI/DataQualityDashboard/issues/602), [#611](https://github.com/OHDSI/DataQualityDashboard/issues/611), [#619](https://github.com/OHDSI/DataQualityDashboard/issues/619)). |
+| 2.8.1 | Added missing units for 4 measurements ([#633](https://github.com/OHDSI/DataQualityDashboard/issues/633)). |
+| 2.8.3 | Added missing units for 11 measurements ([PR #643](https://github.com/OHDSI/DataQualityDashboard/pull/643)). |
+| 2.8.7 | Added missing units for 2 measurements ([#653](https://github.com/OHDSI/DataQualityDashboard/issues/653)). |
+| 2.8.8 | Added missing units for 1 measurement ([#668](https://github.com/OHDSI/DataQualityDashboard/issues/668)). |

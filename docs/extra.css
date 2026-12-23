@@ -1,0 +1,8 @@
+/* Pandoc assigns percentage widths to columns in long Markdown tables. */
+#check-definition-changelog + table col {
+  width: auto !important;
+}
+
+#check-definition-changelog + table th:first-child {
+  white-space: nowrap;
+}

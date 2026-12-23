@@ -61,3 +61,12 @@ Recommended actions:
 If this check is failing it means that there is likely an error in the ETL process that builds the domain tables. If there are records in a table with standard concepts in the wrong domain then cohorts and analyses will run but they will return unexpected or erroneous results.
 
 You may characterize the potential impact of the erroneous domain sorting on your analysis by running a query like the one above.  Use the results to see what concepts in a table were incorrectly sorted, and how many events/patients are impacted.
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 1.0 | Check introduced. |
+| 1.4 | Tested membership in the configured list of domains ([#261](https://github.com/OHDSI/DataQualityDashboard/issues/261)). |
+| 2.2 | Added `DEATH.death_type_concept_id` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.6.2 | Removed `EPISODE.episode_object_concept_id` and `MEASUREMENT.value_as_concept_id` from the CDM 5.4 checks ([#578](https://github.com/OHDSI/DataQualityDashboard/issues/578), [#580](https://github.com/OHDSI/DataQualityDashboard/issues/580)). |

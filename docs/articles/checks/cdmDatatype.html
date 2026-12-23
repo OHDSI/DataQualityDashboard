@@ -164,7 +164,7 @@
       </ul>
 <ul class="nav navbar-nav navbar-right">
 <li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/DataQualityDashboard/" class="external-link">
@@ -189,7 +189,7 @@
                         <h4 data-toc-skip class="author">Katy
 Sadowski</h4>
             
-            <h4 data-toc-skip class="date">2026-10-17</h4>
+            <h4 data-toc-skip class="date">2026-12-23</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/OHDSI/DataQualityDashboard/blob/HEAD/vignettes/checks/cdmDatatype.Rmd" class="external-link"><code>vignettes/checks/cdmDatatype.Rmd</code></a></small>
       <div class="hidden name"><code>cdmDatatype.Rmd</code></div>
@@ -209,12 +209,14 @@ Sadowski</h4>
 <p>The number and percent of <strong>cdmFieldName</strong> values in the
 <strong>cdmTableName</strong> that are not the expected data type based
 on the specification.</p>
+<p>⚠️ This check only verifies that integer fields contain integers. ⚠️
+The exact behaviour of this check depends on how SqlRender translates
+the SQL Server function <code>ISNUMERIC</code> into your SQL dialect.
+This is known to differ between dialects.</p>
 </div>
 <div class="section level2">
 <h2 id="definition">Definition<a class="anchor" aria-label="anchor" href="#definition"></a>
 </h2>
-<p>At present this check only verifies that integer fields contain
-integers.</p>
 <ul>
 <li>
 <em>Numerator</em>: In some SQL dialects, the numerator of the check
@@ -284,6 +286,45 @@ this is not a case of the wrong source data being inserted into the
 column).</p>
 </div>
 </div>
+<div class="section level2">
+<h2 id="check-definition-changelog">Check definition changelog<a class="anchor" aria-label="anchor" href="#check-definition-changelog"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>DQD Version</th>
+<th>Change</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>Check introduced.</td>
+</tr>
+<tr class="even">
+<td>2.1</td>
+<td>Flagged numeric values containing a decimal point (<a href="https://github.com/OHDSI/DataQualityDashboard/pull/334" class="external-link">PR
+#334</a>).</td>
+</tr>
+<tr class="odd">
+<td>2.1.2</td>
+<td>Excluded NULL values from the violation count (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/425" class="external-link">#425</a>).</td>
+</tr>
+<tr class="even">
+<td>2.2</td>
+<td>Added the four integer fields in <code>DEATH</code> for CDM 5.2 and
+5.3 (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/312" class="external-link">#312</a>).</td>
+</tr>
+<tr class="odd">
+<td>2.9</td>
+<td>Added six ID fields to the integer check in CDM 5.2 and 5.3, and
+eight in CDM 5.4 (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/678" class="external-link">#678</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
   </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
@@ -301,7 +342,7 @@ column).</p>
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.2.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
       </footer>
