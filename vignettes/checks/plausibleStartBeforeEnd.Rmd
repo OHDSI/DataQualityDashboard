@@ -63,3 +63,10 @@ Make sure to clearly document the choices in your ETL specification.
 ### Data Users
 An start date after the end date gives negative event durations, which might break analyses. 
 Especially take note if this check fails for the `observation_period` table. This means that there are persons with negative observation time. If these persons are included in a cohort, it will potentially skew e.g. survival analyses.
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 2.6.0 | Check introduced. |
+| 2.6.1 | Changed the CDM 5.4 `CDM_SOURCE.SOURCE_RELEASE_DATE` start field from `cdm_release_date` to `source_release_date` ([#539](https://github.com/OHDSI/DataQualityDashboard/issues/539)). |

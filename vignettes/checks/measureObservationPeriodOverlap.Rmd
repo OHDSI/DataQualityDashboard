@@ -79,3 +79,9 @@ Both scenarios should be merged into a single period from 2020-01-01 to 2020-12-
 
 ### Data Users
 An OMOP CDM with overlapping or adjacent observation periods should not be used.  OHDSI tools assume that observation periods do not overlap, and as such will return errors or incorrect results; for example, cohort entry criteria and calculation of person-time will be executed incorrectly.
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 2.7.0 | Check introduced. |

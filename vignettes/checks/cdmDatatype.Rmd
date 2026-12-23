@@ -19,8 +19,10 @@ output:
 ## Description
 The number and percent of **cdmFieldName** values in the **cdmTableName** that are not the expected data type based on the specification.
 
+⚠️ This check only verifies that integer fields contain integers.
+⚠️ The exact behaviour of this check depends on how SqlRender translates the SQL Server function `ISNUMERIC` into your SQL dialect. This is known to differ between dialects.
+
 ## Definition
-At present this check only verifies that integer fields contain integers.
 
 - *Numerator*: In some SQL dialects, the numerator of the check will count non-null values that are non-numeric, or are numeric but contain a decimal point. In others, it will count non-null values that contain any non-digit character
 - *Denominator*: The total number of records in the table
@@ -55,3 +57,13 @@ If the data does not look as expected (e.g., dates in an integer column), trace 
 
 ### Data User
 If your data supplier is unwilling or unable to fix the issue, you should consider changing the type of the column yourself before using the dataset (though it’s probably a good idea to inspect the column contents first to make sure the data appear as expected - i.e., that this is not a case of the wrong source data being inserted into the column).
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 1.0 | Check introduced. |
+| 2.1.0 | Flagged numeric values containing a decimal point ([PR #334](https://github.com/OHDSI/DataQualityDashboard/pull/334)). |
+| 2.1.2 | Excluded NULL values from the violation count ([#425](https://github.com/OHDSI/DataQualityDashboard/issues/425)). |
+| 2.2.0 | Added the four integer fields in `DEATH` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.9.0 | Added six ID fields to the integer check in CDM 5.2 and 5.3, and eight in CDM 5.4 ([#678](https://github.com/OHDSI/DataQualityDashboard/issues/678)). |

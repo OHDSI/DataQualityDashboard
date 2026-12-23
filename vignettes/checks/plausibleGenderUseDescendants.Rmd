@@ -65,3 +65,10 @@ Concept mapping issues must be fixed.  Ensure as well that source codes are bein
 ### Data Users
 
 Persons with implausible gender should not be included in analysis *unless* it can be confirmed with the data provider that these represent cases of gender reassignment, and your analysis does not assume that the `gender_concept_id` represents sex at birth.  
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 2.6.0 | Check introduced. |
+| 2.6.1 | Applied fix for SQL-only mode ([#545](https://github.com/OHDSI/DataQualityDashboard/issues/545)). |

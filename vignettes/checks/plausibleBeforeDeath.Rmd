@@ -59,3 +59,9 @@ In such cases, it is recommended to update the logic to end the prescription at 
 For most studies, a low number of violating records will have limited impact on data use as it could be caused by lagging administrative records.
 However, it might signify a larger data quality issue.
 Note that the percentage violating records reported is among records from death persons and such might be slightly inflated if comparing to the overall population.
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 2.6.0 | Check introduced. |

@@ -55,3 +55,11 @@ Recommended actions:
 This is a critical failure as it can impact joins and calculations involving required fields which assume all values are non-NULL.  Events missing a concept, start date, or person ID will not be able to be included in cohorts.  Rows missing a primary key violate fundamental database integrity principles and could cause a host of downstream issues.  It is also possible that some tools or analysis code have assumptions around the availability of data in required columns which may throw errors due to missing values. 
 
 If your data provider is unable or unwilling to address the issue and only a small proportion of rows are affected, proceed at your own risk with the dataset.  If you do so, it is a best practice to interrogate whether the affected rows could have played any role in your analysis.  If a large proportion of rows are affected, the dataset should not be used until the issue is fixed. 
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 1.0 | Check introduced. |
+| 2.2.0 | Added `DEATH.person_id` and `DEATH.death_date` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.6.1 | Marked an entirely NULL required field as Not Applicable when `measureValueCompleteness` identified it as empty ([PR #527](https://github.com/OHDSI/DataQualityDashboard/pull/527)). |

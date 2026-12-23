@@ -115,3 +115,13 @@ Since unmapped records will not be picked up in standard OHDSI analytic workflow
 
 In the case where the source concept ID column is populated with a legitimate OMOP concept, it will be possible to query this column instead of the standard concept column in your analyses.  However, doing so will require building source concept sets and as such losing the power of the OMOP standard vocabularies in defining comprehensive, generalizable cohort definitions.   
 
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 1.0 | Check introduced. |
+| 1.1 | Limited `unit_concept_id` checks to rows with a non-NULL `value_as_number` ([#233](https://github.com/OHDSI/DataQualityDashboard/issues/233)). |
+| 1.4 | Applied the `value_as_number` requirement only to `MEASUREMENT.unit_concept_id` ([#246](https://github.com/OHDSI/DataQualityDashboard/issues/246), [#247](https://github.com/OHDSI/DataQualityDashboard/issues/247)). |
+| 2.0.0 | Extended the `value_as_number` requirement to `OBSERVATION.unit_concept_id` ([#233](https://github.com/OHDSI/DataQualityDashboard/issues/233)). |
+| 2.2.0 | Added `DEATH.cause_concept_id` and `DEATH.death_type_concept_id` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.7.0 | Removed the `value_as_number` requirement. Counted NULL concept IDs with a corresponding source value as violations and limited the denominator to rows with a concept ID or a corresponding source value ([#558](https://github.com/OHDSI/DataQualityDashboard/issues/558), [#620](https://github.com/OHDSI/DataQualityDashboard/issues/620)). |

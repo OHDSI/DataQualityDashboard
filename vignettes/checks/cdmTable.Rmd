@@ -44,3 +44,12 @@ To resolve the failure, you will need to amend the code/process that creates the
 
 ### Data Users
 Missing tables must be added to the CDM even if they are empty. This can be done using the CDM DDL scripts available in the [CommonDataModel GitHub repo](https://github.com/OHDSI/CommonDataModel). If a table has the wrong name, rename it or create a new table with the correct name and migrate the other table's data there.
+
+## Check definition changelog
+
+| DQD Version | Change |
+|---|---|
+| 2.0.0 | Check introduced. |
+| 2.2.0 | Added `DEATH` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.7.0 | Marked recognized missing-table errors as Failed ([#569](https://github.com/OHDSI/DataQualityDashboard/issues/569)). |
+| 2.8.1 | Added `METADATA`, `CDM_SOURCE`, `COHORT_DEFINITION` and vocabulary tables for CDM 5.2 and 5.3. Also added `VISIT_DETAIL` for CDM 5.2 ([PR #637](https://github.com/OHDSI/DataQualityDashboard/pull/637)). |

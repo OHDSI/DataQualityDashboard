@@ -8,39 +8,28 @@ output:
     toc: yes
 ---
 
+Deprecated, replaced by [plausibleStartBeforeEnd](checks/plausibleStartBeforeEnd.html) and [plausibleAfterBirth](checks/plausibleAfterBirth.html).
+
 ## Summary
 
 **Level**: FIELD\
 **Context**: Verification\
 **Category**: Plausibility\
 **Subcategory**: Temporal\
-**Severity**: 
+**Severity**: CDM convention &#x26A0;\
 
 
 ## Description
 The number and percent of records with a value in the @cdmFieldName field of the @cdmTableName that occurs prior to the date in the @plausibleTemporalAfterFieldName field of the @plausibleTemporalAfterTableName table.
 
 
-## Definition
+## Check definition changelog
 
-- *Numerator*: 
-- *Denominator*:
-- *Related CDM Convention(s)*:
-- *CDM Fields/Tables*:
-- *Default Threshold Value*:
-
-
-## User Guidance
-
-
-### Violated rows query
-```sql
-
-```
-
-
-### ETL Developers
-
-
-### Data Users
-
+| DQD Version | Change |
+|---|---|
+| 1.0 | Check introduced. |
+| 1.2 | Enabled the configured temporal comparisons in CDM 5.2 and 5.3 ([#164](https://github.com/OHDSI/DataQualityDashboard/issues/164)). |
+| 1.4 | Compared `VISIT_DETAIL` end dates and datetimes with the corresponding start fields in `VISIT_DETAIL` for CDM 5.3 ([#199](https://github.com/OHDSI/DataQualityDashboard/issues/199)). |
+| 2.0.0 | Used June 1 of `year_of_birth` when `birth_datetime` was missing ([#244](https://github.com/OHDSI/DataQualityDashboard/issues/244)). |
+| 2.2.0 | Added `DEATH.death_date` and `DEATH.death_datetime` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.6.0 | Replaced by `plausibleStartBeforeEnd` and `plausibleAfterBirth`. Added warning for users that check will be deprecated. |
