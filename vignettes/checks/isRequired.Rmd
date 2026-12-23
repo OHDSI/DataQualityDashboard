@@ -61,5 +61,5 @@ If your data provider is unable or unwilling to address the issue and only a sma
 | DQD Version | Change |
 |---|---|
 | 1.0 | Check introduced. |
-| 2.2.0 | Added `DEATH.person_id` and `DEATH.death_date` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.2 | Added `DEATH.person_id` and `DEATH.death_date` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
 | 2.6.1 | Marked an entirely NULL required field as Not Applicable when `measureValueCompleteness` identified it as empty ([PR #527](https://github.com/OHDSI/DataQualityDashboard/pull/527)). |

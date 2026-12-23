@@ -64,4 +64,4 @@ Note that the percentage violating records reported is among records from death 
 
 | DQD Version | Change |
 |---|---|
-| 2.6.0 | Check introduced. |
+| 2.6 | Check introduced. |

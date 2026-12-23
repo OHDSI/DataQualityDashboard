@@ -71,4 +71,4 @@ This article will detail each check type, its name, check level, description, de
 
 - [plausibleDuringLife](checks/plausibleDuringLife.html) (replaced by [plausibleBeforeDeath](checks/plausibleBeforeDeath.html))
 - [plausibleGender](checks/plausibleGender.html) (replaced by [plausibleGenderUseDescendants](checks/plausibleGenderUseDescendants.html))
-- [plausibleTemporalAfter](checks/plausibleTemporalAfter.html) (replaced by [plausibleStartBeforeEnd](checks/plausibleStartBeforeEnd.html) and [plausibleAfterBirth](checks/plausibleAfterBirth.html) )
+- [plausibleTemporalAfter](checks/plausibleTemporalAfter.html) (replaced by [plausibleStartBeforeEnd](checks/plausibleStartBeforeEnd.html) and [plausibleAfterBirth](checks/plausibleAfterBirth.html))

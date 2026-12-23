@@ -106,5 +106,5 @@ For most studies, violating records will have limited impact on data use. Howeve
 
 | DQD Version | Change |
 |---|---|
-| 2.6.0 | Check introduced. |
-| 2.7.0 | Cast `person.birth_datetime` to `DATE` before comparing it with the event date ([#561](https://github.com/OHDSI/DataQualityDashboard/issues/561)). |
+| 2.6 | Check introduced. |
+| 2.7 | Cast `person.birth_datetime` to `DATE` before comparing it with the event date ([#561](https://github.com/OHDSI/DataQualityDashboard/issues/561)). |

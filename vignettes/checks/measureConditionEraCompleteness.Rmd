@@ -63,7 +63,7 @@ The `CONDITION_ERA` table might seem to contain redundant information, as for mo
 
 | DQD Version | Change |
 |---|---|
-| 2.0.0 | Check introduced. |
+| 2.0 | Check introduced. |
 | 2.6.1 | Based Not Applicable status on a missing or empty `CONDITION_OCCURRENCE` table ([#526](https://github.com/OHDSI/DataQualityDashboard/issues/526)). |
-| 2.7.0 | Limited the numerator and denominator to people with at least one nonzero `condition_concept_id` ([#493](https://github.com/OHDSI/DataQualityDashboard/issues/493)). |
+| 2.7 | Limited the numerator and denominator to people with at least one nonzero `condition_concept_id` ([#493](https://github.com/OHDSI/DataQualityDashboard/issues/493)). |
 | 2.8.7 | Treated unknown `CONDITION_OCCURRENCE` missing-table and empty-table flags as false when assigning Not Applicable status ([#651](https://github.com/OHDSI/DataQualityDashboard/issues/651)). |

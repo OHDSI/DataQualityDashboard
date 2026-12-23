@@ -65,7 +65,7 @@ When this check fails, source data granularity is being lost; not all of the inf
 |---|---|
 | 1.0 | Check introduced. |
 | 1.1 | Counted NULL once among the distinct source values in the denominator ([#111](https://github.com/OHDSI/DataQualityDashboard/issues/111)). |
-| 2.2.0 | Added `DEATH.cause_source_value` with a 10% threshold in CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.2 | Added `DEATH.cause_source_value` with a 10% threshold in CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
 | 2.6.1 | Set the visit, procedure and measurement source-value thresholds to 10% and the CDM 5.4 device unit threshold to 100%. Enabled `family_source_value` in CDM 5.2 and 5.3 and four admission and discharge fields in CDM 5.4 ([#560](https://github.com/OHDSI/DataQualityDashboard/issues/560)). |
 | 2.6.3 | Set the comparison concept fields for `admitted_from_source_value` and `discharged_to_source_value` in CDM 5.4 `VISIT_OCCURRENCE` and `VISIT_DETAIL` ([#571](https://github.com/OHDSI/DataQualityDashboard/issues/571)). |
-| 2.7.0 | Removed `PAYER_PLAN_PERIOD.family_source_value` in CDM 5.3 ([#603](https://github.com/OHDSI/DataQualityDashboard/issues/603)). |
+| 2.7 | Removed `PAYER_PLAN_PERIOD.family_source_value` in CDM 5.3 ([#603](https://github.com/OHDSI/DataQualityDashboard/issues/603)). |

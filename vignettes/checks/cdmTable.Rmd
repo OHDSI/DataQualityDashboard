@@ -49,7 +49,7 @@ Missing tables must be added to the CDM even if they are empty. This can be done
 
 | DQD Version | Change |
 |---|---|
-| 2.0.0 | Check introduced. |
-| 2.2.0 | Added `DEATH` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
-| 2.7.0 | Marked recognized missing-table errors as Failed ([#569](https://github.com/OHDSI/DataQualityDashboard/issues/569)). |
+| 2.0 | Check introduced. |
+| 2.2 | Added `DEATH` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.7 | Marked recognized missing-table errors as Failed ([#569](https://github.com/OHDSI/DataQualityDashboard/issues/569)). |
 | 2.8.1 | Added `METADATA`, `CDM_SOURCE`, `COHORT_DEFINITION` and vocabulary tables for CDM 5.2 and 5.3. Also added `VISIT_DETAIL` for CDM 5.2 ([PR #637](https://github.com/OHDSI/DataQualityDashboard/pull/637)). |

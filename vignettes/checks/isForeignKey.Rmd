@@ -81,5 +81,5 @@ Few options are available to correct this error without amending the ETL code th
 | 1.0 | Check introduced. |
 | 1.1 | Skipped keys referencing an excluded table ([#116](https://github.com/OHDSI/DataQualityDashboard/issues/116)). |
 | 1.4 | Removed `PAYER_PLAN_PERIOD.payer_plan_period_id` in CDM 5.2 and 5.3 and `COST.paid_patient_copay` in CDM 5.3 ([#63](https://github.com/OHDSI/DataQualityDashboard/issues/63), [#64](https://github.com/OHDSI/DataQualityDashboard/issues/64)). |
-| 2.0.0 | Included keys referencing an excluded table when the referencing table was included ([#342](https://github.com/OHDSI/DataQualityDashboard/issues/342)). |
-| 2.2.0 | Added the four `DEATH` foreign keys for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.0 | Included keys referencing an excluded table when the referencing table was included ([#342](https://github.com/OHDSI/DataQualityDashboard/issues/342)). |
+| 2.2 | Added the four `DEATH` foreign keys for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |

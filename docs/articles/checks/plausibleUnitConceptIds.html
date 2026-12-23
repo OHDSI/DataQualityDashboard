@@ -164,7 +164,7 @@
       </ul>
 <ul class="nav navbar-nav navbar-right">
 <li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/DataQualityDashboard/" class="external-link">
@@ -189,7 +189,7 @@
                         <h4 data-toc-skip class="author">Katy
 Sadowski</h4>
             
-            <h4 data-toc-skip class="date">2026-10-17</h4>
+            <h4 data-toc-skip class="date">2026-12-23</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/OHDSI/DataQualityDashboard/blob/HEAD/vignettes/checks/plausibleUnitConceptIds.Rmd" class="external-link"><code>vignettes/checks/plausibleUnitConceptIds.Rmd</code></a></small>
       <div class="hidden name"><code>plausibleUnitConceptIds.Rmd</code></div>
@@ -306,6 +306,66 @@ consulting with your data provider as to if and when you may be able to
 infer what the missing unit should be.</p>
 </div>
 </div>
+<div class="section level2">
+<h2 id="check-definition-changelog">Check definition changelog<a class="anchor" aria-label="anchor" href="#check-definition-changelog"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>DQD Version</th>
+<th>Change</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>2.0</td>
+<td>Check introduced.</td>
+</tr>
+<tr class="even">
+<td>2.4</td>
+<td>Removed or replaced non-standard units (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/420" class="external-link">#420</a>).</td>
+</tr>
+<tr class="odd">
+<td>2.6</td>
+<td>Reduced the configured measurements and revised their unit lists.
+Removed the <code>unit_source_value</code> requirement and used
+<code>-1</code> for a missing unit (<a href="https://github.com/OHDSI/DataQualityDashboard/pull/524" class="external-link">PR
+#524</a>, <a href="https://github.com/OHDSI/DataQualityDashboard/issues/415" class="external-link">#415</a>).</td>
+</tr>
+<tr class="even">
+<td>2.6.2</td>
+<td>Added missing units for 21 measurements (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/570" class="external-link">#570</a>).</td>
+</tr>
+<tr class="odd">
+<td>2.7</td>
+<td>Added missing units for 7 measurements; filter limiting the check to
+rows with a non-NULL <code>value_as_number</code> removed; check limited
+to rows with a non-zero unit or a missing unit (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/602" class="external-link">#602</a>,
+<a href="https://github.com/OHDSI/DataQualityDashboard/issues/611" class="external-link">#611</a>,
+<a href="https://github.com/OHDSI/DataQualityDashboard/issues/619" class="external-link">#619</a>).</td>
+</tr>
+<tr class="even">
+<td>2.8.1</td>
+<td>Added missing units for 4 measurements (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/633" class="external-link">#633</a>).</td>
+</tr>
+<tr class="odd">
+<td>2.8.3</td>
+<td>Added missing units for 11 measurements (<a href="https://github.com/OHDSI/DataQualityDashboard/pull/643" class="external-link">PR
+#643</a>).</td>
+</tr>
+<tr class="even">
+<td>2.8.7</td>
+<td>Added missing units for 2 measurements (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/653" class="external-link">#653</a>).</td>
+</tr>
+<tr class="odd">
+<td>2.8.8</td>
+<td>Added missing units for 1 measurement (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/668" class="external-link">#668</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
   </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
@@ -323,7 +383,7 @@ infer what the missing unit should be.</p>
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.2.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
       </footer>

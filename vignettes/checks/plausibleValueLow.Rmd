@@ -65,6 +65,6 @@ WHERE cdmTable.@cdmFieldName < @plausibleValueHigh
 | 1.1 | Applied lower bounds to the stored datetime values in CDM 5.3 ([#92](https://github.com/OHDSI/DataQualityDashboard/issues/92)). |
 | 1.3 | Added and revised concept–unit lower bounds in CDM 5.3 and extended concept-level comparisons to `OBSERVATION` ([PR #180](https://github.com/OHDSI/DataQualityDashboard/pull/180)). |
 | 1.4 | Updated CDM 5.3 measurement–unit lower bounds. Compared date and datetime fields with lower bounds as calendar dates ([PR #234](https://github.com/OHDSI/DataQualityDashboard/pull/234), [#98](https://github.com/OHDSI/DataQualityDashboard/issues/98)). |
-| 2.0.0 | Removed the concept-level lower-bound checks ([#462](https://github.com/OHDSI/DataQualityDashboard/issues/462)). |
-| 2.2.0 | Lowered the minimum `SPECIMEN.quantity` from 1 to 0 and added lower bounds for both `DEATH` dates in CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312), [PR #435](https://github.com/OHDSI/DataQualityDashboard/pull/435)). |
-| 2.6.0 | Raised the lower bounds for `DRUG_EXPOSURE.days_supply` from 0 to 1 and `DRUG_EXPOSURE.quantity` from 0 to 0.0000001 ([#523](https://github.com/OHDSI/DataQualityDashboard/issues/523), [PR #528](https://github.com/OHDSI/DataQualityDashboard/pull/528)). |
+| 2.0 | Removed the concept-level lower-bound checks ([#462](https://github.com/OHDSI/DataQualityDashboard/issues/462)). |
+| 2.2 | Lowered the minimum `SPECIMEN.quantity` from 1 to 0 and added lower bounds for both `DEATH` dates in CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312), [PR #435](https://github.com/OHDSI/DataQualityDashboard/pull/435)). |
+| 2.6 | Raised the lower bounds for `DRUG_EXPOSURE.days_supply` from 0 to 1 and `DRUG_EXPOSURE.quantity` from 0 to 0.0000001 ([#523](https://github.com/OHDSI/DataQualityDashboard/issues/523), [PR #528](https://github.com/OHDSI/DataQualityDashboard/pull/528)). |

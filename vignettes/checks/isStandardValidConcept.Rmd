@@ -84,6 +84,6 @@ If you can confirm by inspecting the source concept and/or source value that the
 | DQD Version | Change |
 |---|---|
 | 1.0 | Check introduced. |
-| 2.2.0 | Added `DEATH.cause_concept_id` and `DEATH.death_type_concept_id` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
-| 2.7.0 | Excluded NULL concept IDs from the denominator ([PR #618](https://github.com/OHDSI/DataQualityDashboard/pull/618)). |
-| 2.8.0 | Flagged nonzero concept IDs with a NULL `standard_concept` value ([#626](https://github.com/OHDSI/DataQualityDashboard/issues/626)). |
+| 2.2 | Added `DEATH.cause_concept_id` and `DEATH.death_type_concept_id` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.7 | Excluded NULL concept IDs from the denominator ([PR #618](https://github.com/OHDSI/DataQualityDashboard/pull/618)). |
+| 2.8 | Flagged nonzero concept IDs with a NULL `standard_concept` value ([#626](https://github.com/OHDSI/DataQualityDashboard/issues/626)). |

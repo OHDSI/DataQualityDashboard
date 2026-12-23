@@ -79,7 +79,7 @@ Failures with a result close to the specified failure threshold may be accepted,
 | DQD Version | Change |
 |---|---|
 | 1.0 | Check introduced. |
-| 2.4.0 | Enabled `DEATH` with a 100% threshold. Raised fourteen CDM 5.4 table thresholds from 0% to 95% or 100% ([PR #464](https://github.com/OHDSI/DataQualityDashboard/pull/464)). |
-| 2.7.0 | Evaluated empty tables against their thresholds. Reserved Not Applicable for missing tables ([#581](https://github.com/OHDSI/DataQualityDashboard/issues/581)). |
+| 2.4 | Enabled `DEATH` with a 100% threshold. Raised fourteen CDM 5.4 table thresholds from 0% to 95% or 100% ([PR #464](https://github.com/OHDSI/DataQualityDashboard/pull/464)). |
+| 2.7 | Evaluated empty tables against their thresholds. Reserved Not Applicable for missing tables ([#581](https://github.com/OHDSI/DataQualityDashboard/issues/581)). |
 | 2.8.1 | Enabled `VISIT_DETAIL` with a 100% threshold in the CDM 5.2 defaults ([PR #637](https://github.com/OHDSI/DataQualityDashboard/pull/637)). |
-| 2.9.0 | Enabled `EPISODE` with a 100% threshold in CDM 5.4 and 5.5 ([PR #694](https://github.com/OHDSI/DataQualityDashboard/pull/694)). |
+| 2.9 | Enabled `EPISODE` with a 100% threshold in CDM 5.4 and 5.5 ([PR #694](https://github.com/OHDSI/DataQualityDashboard/pull/694)). |

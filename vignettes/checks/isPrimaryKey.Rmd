@@ -56,4 +56,4 @@ Whenever possible, the ETL developer / data provider should be involved in resol
 | DQD Version | Change |
 |---|---|
 | 1.0 | Check introduced. |
-| 2.9.0 | Enabled the uniqueness check on `DEATH.person_id` in CDM 5.3, 5.4 and 5.5 ([#690](https://github.com/OHDSI/DataQualityDashboard/issues/690)). |
+| 2.9 | Enabled the uniqueness check on `DEATH.person_id` in CDM 5.3, 5.4 and 5.5 ([#690](https://github.com/OHDSI/DataQualityDashboard/issues/690)). |

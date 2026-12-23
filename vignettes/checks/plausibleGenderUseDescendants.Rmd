@@ -70,5 +70,5 @@ Persons with implausible gender should not be included in analysis *unless* it c
 
 | DQD Version | Change |
 |---|---|
-| 2.6.0 | Check introduced. |
+| 2.6 | Check introduced. |
 | 2.6.1 | Applied fix for SQL-only mode ([#545](https://github.com/OHDSI/DataQualityDashboard/issues/545)). |

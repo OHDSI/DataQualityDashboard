@@ -68,5 +68,5 @@ Especially take note if this check fails for the `observation_period` table. Thi
 
 | DQD Version | Change |
 |---|---|
-| 2.6.0 | Check introduced. |
+| 2.6 | Check introduced. |
 | 2.6.1 | Changed the CDM 5.4 `CDM_SOURCE.SOURCE_RELEASE_DATE` start field from `cdm_release_date` to `source_release_date` ([#539](https://github.com/OHDSI/DataQualityDashboard/issues/539)). |

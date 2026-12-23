@@ -164,7 +164,7 @@
       </ul>
 <ul class="nav navbar-nav navbar-right">
 <li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/DataQualityDashboard/" class="external-link">
@@ -189,7 +189,7 @@
                         <h4 data-toc-skip class="author">Jared
 Houghtaling, Clair Blacketer</h4>
             
-            <h4 data-toc-skip class="date">2026-10-17</h4>
+            <h4 data-toc-skip class="date">2026-12-23</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/OHDSI/DataQualityDashboard/blob/HEAD/vignettes/checks/sourceValueCompleteness.Rmd" class="external-link"><code>vignettes/checks/sourceValueCompleteness.Rmd</code></a></small>
       <div class="hidden name"><code>sourceValueCompleteness.Rmd</code></div>
@@ -294,6 +294,55 @@ for a much more detailed overview of handling mapping quality issues in
 your OMOP CDM.</strong></p>
 </div>
 </div>
+<div class="section level2">
+<h2 id="check-definition-changelog">Check definition changelog<a class="anchor" aria-label="anchor" href="#check-definition-changelog"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>DQD Version</th>
+<th>Change</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>Check introduced.</td>
+</tr>
+<tr class="even">
+<td>1.1</td>
+<td>Counted NULL once among the distinct source values in the
+denominator (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/111" class="external-link">#111</a>).</td>
+</tr>
+<tr class="odd">
+<td>2.2</td>
+<td>Added <code>DEATH.cause_source_value</code> with a 10% threshold in
+CDM 5.2 and 5.3 (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/312" class="external-link">#312</a>).</td>
+</tr>
+<tr class="even">
+<td>2.6.1</td>
+<td>Set the visit, procedure and measurement source-value thresholds to
+10% and the CDM 5.4 device unit threshold to 100%. Enabled
+<code>family_source_value</code> in CDM 5.2 and 5.3 and four admission
+and discharge fields in CDM 5.4 (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/560" class="external-link">#560</a>).</td>
+</tr>
+<tr class="odd">
+<td>2.6.3</td>
+<td>Set the comparison concept fields for
+<code>admitted_from_source_value</code> and
+<code>discharged_to_source_value</code> in CDM 5.4
+<code>VISIT_OCCURRENCE</code> and <code>VISIT_DETAIL</code> (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/571" class="external-link">#571</a>).</td>
+</tr>
+<tr class="even">
+<td>2.7</td>
+<td>Removed <code>PAYER_PLAN_PERIOD.family_source_value</code> in CDM
+5.3 (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/603" class="external-link">#603</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
   </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
@@ -311,7 +360,7 @@ your OMOP CDM.</strong></p>
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.2.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
       </footer>

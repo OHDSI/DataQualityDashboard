@@ -76,6 +76,6 @@ Utilize the investigation queries above to understand the scope and impact of th
 | DQD Version | Change |
 |---|---|
 | 1.0 | Check introduced. |
-| 2.2.0 | Added `DEATH.cause_source_concept_id` with a 10% threshold in CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.2 | Added `DEATH.cause_source_concept_id` with a 10% threshold in CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
 | 2.6.1 | Lowered the procedure, measurement and observation source concept ID thresholds to 10%. Also lowered the device source concept ID threshold to 10% in CDM 5.2 and 5.3. Raised both CDM 5.4 `unit_source_concept_id` thresholds to 100% ([PR #554](https://github.com/OHDSI/DataQualityDashboard/pull/554)). |
-| 2.7.0 | Counted NULL source concept IDs with a corresponding source value as violations. Limited the denominator to rows with a concept ID or a corresponding source value ([#558](https://github.com/OHDSI/DataQualityDashboard/issues/558), [#620](https://github.com/OHDSI/DataQualityDashboard/issues/620)). |
+| 2.7 | Counted NULL source concept IDs with a corresponding source value as violations. Limited the denominator to rows with a concept ID or a corresponding source value ([#558](https://github.com/OHDSI/DataQualityDashboard/issues/558), [#620](https://github.com/OHDSI/DataQualityDashboard/issues/620)). |

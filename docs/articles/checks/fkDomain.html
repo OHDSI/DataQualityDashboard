@@ -164,7 +164,7 @@
       </ul>
 <ul class="nav navbar-nav navbar-right">
 <li>
-  <a href="https://ohdsi.github.io/Hades" class="external-link"><img src='https://ohdsi.github.io/Hades/images/hadesMini.png' width=80 height=17 style='vertical-align: top;'></a>
+  <a href="https://ohdsi.github.io/Hades" class="external-link">hadesLogo</a>
 </li>
 <li>
   <a href="https://github.com/OHDSI/DataQualityDashboard/" class="external-link">
@@ -189,7 +189,7 @@
                         <h4 data-toc-skip class="author">Clair
 Blacketer, Katy Sadowski</h4>
             
-            <h4 data-toc-skip class="date">2026-10-17</h4>
+            <h4 data-toc-skip class="date">2026-12-23</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/OHDSI/DataQualityDashboard/blob/HEAD/vignettes/checks/fkDomain.Rmd" class="external-link"><code>vignettes/checks/fkDomain.Rmd</code></a></small>
       <div class="hidden name"><code>fkDomain.Rmd</code></div>
@@ -292,6 +292,41 @@ results to see what concepts in a table were incorrectly sorted, and how
 many events/patients are impacted.</p>
 </div>
 </div>
+<div class="section level2">
+<h2 id="check-definition-changelog">Check definition changelog<a class="anchor" aria-label="anchor" href="#check-definition-changelog"></a>
+</h2>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>DQD Version</th>
+<th>Change</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>1.0</td>
+<td>Check introduced.</td>
+</tr>
+<tr class="even">
+<td>1.4</td>
+<td>Tested membership in the configured list of domains (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/261" class="external-link">#261</a>).</td>
+</tr>
+<tr class="odd">
+<td>2.2</td>
+<td>Added <code>DEATH.death_type_concept_id</code> for CDM 5.2 and 5.3
+(<a href="https://github.com/OHDSI/DataQualityDashboard/issues/312" class="external-link">#312</a>).</td>
+</tr>
+<tr class="even">
+<td>2.6.2</td>
+<td>Removed <code>EPISODE.episode_object_concept_id</code> and
+<code>MEASUREMENT.value_as_concept_id</code> from the CDM 5.4 checks (<a href="https://github.com/OHDSI/DataQualityDashboard/issues/578" class="external-link">#578</a>,
+<a href="https://github.com/OHDSI/DataQualityDashboard/issues/580" class="external-link">#580</a>).</td>
+</tr>
+</tbody>
+</table>
+</div>
   </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
@@ -309,7 +344,7 @@ many events/patients are impacted.</p>
 
 <div class="pkgdown">
   <p></p>
-<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.1.2.</p>
+<p>Site built with <a href="https://pkgdown.r-lib.org/" class="external-link">pkgdown</a> 2.2.0.</p>
 </div>
 
       </footer>

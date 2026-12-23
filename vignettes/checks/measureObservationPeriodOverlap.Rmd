@@ -84,4 +84,4 @@ An OMOP CDM with overlapping or adjacent observation periods should not be used.
 
 | DQD Version | Change |
 |---|---|
-| 2.7.0 | Check introduced. |
+| 2.7 | Check introduced. |

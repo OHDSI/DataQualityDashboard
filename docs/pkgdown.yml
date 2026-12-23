@@ -1,5 +1,5 @@
-pandoc: 3.8.3
-pkgdown: 2.1.2
+pandoc: 3.1.9
+pkgdown: 2.2.0
 pkgdown_sha: ~
 articles:
   AddNewCheck: AddNewCheck.html
@@ -22,6 +22,8 @@ articles:
   checks/measureValueCompleteness: checks/measureValueCompleteness.html
   checks/plausibleAfterBirth: checks/plausibleAfterBirth.html
   checks/plausibleBeforeDeath: checks/plausibleBeforeDeath.html
+  checks/plausibleDuringLife: checks/plausibleDuringLife.html
+  checks/plausibleGender: checks/plausibleGender.html
   checks/plausibleGenderUseDescendants: checks/plausibleGenderUseDescendants.html
   checks/plausibleStartBeforeEnd: checks/plausibleStartBeforeEnd.html
   checks/plausibleTemporalAfter: checks/plausibleTemporalAfter.html
@@ -34,7 +36,7 @@ articles:
   checks/standardConceptRecordCompleteness: checks/standardConceptRecordCompleteness.html
   Thresholds: Thresholds.html
   checks/withinVisitDates: checks/withinVisitDates.html
-last_built: 2026-10-17T15:29Z
+last_built: 2026-12-23T14:30Z
 urls:
   reference: https://ohdsi.github.io/DataQualityDashboard/reference
   article: https://ohdsi.github.io/DataQualityDashboard/articles

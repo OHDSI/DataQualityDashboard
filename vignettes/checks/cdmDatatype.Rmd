@@ -63,7 +63,7 @@ If your data supplier is unwilling or unable to fix the issue, you should consid
 | DQD Version | Change |
 |---|---|
 | 1.0 | Check introduced. |
-| 2.1.0 | Flagged numeric values containing a decimal point ([PR #334](https://github.com/OHDSI/DataQualityDashboard/pull/334)). |
+| 2.1 | Flagged numeric values containing a decimal point ([PR #334](https://github.com/OHDSI/DataQualityDashboard/pull/334)). |
 | 2.1.2 | Excluded NULL values from the violation count ([#425](https://github.com/OHDSI/DataQualityDashboard/issues/425)). |
-| 2.2.0 | Added the four integer fields in `DEATH` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
-| 2.9.0 | Added six ID fields to the integer check in CDM 5.2 and 5.3, and eight in CDM 5.4 ([#678](https://github.com/OHDSI/DataQualityDashboard/issues/678)). |
+| 2.2 | Added the four integer fields in `DEATH` for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.9 | Added six ID fields to the integer check in CDM 5.2 and 5.3, and eight in CDM 5.4 ([#678](https://github.com/OHDSI/DataQualityDashboard/issues/678)). |

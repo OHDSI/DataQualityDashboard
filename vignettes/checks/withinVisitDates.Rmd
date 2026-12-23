@@ -70,4 +70,4 @@ Note that this check specifically compares event dates to `VISIT_OCCURRENCE` dat
 
 | DQD Version | Change |
 |---|---|
-| 2.0.0 | Check introduced. |
+| 2.0 | Check introduced. |

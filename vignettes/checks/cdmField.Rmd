@@ -52,7 +52,7 @@ Missing columns must be added to the CDM even if they are empty. If a column has
 | 1.0 | Check introduced. |
 | 1.1 | Used the column names for CDM 5.3 date and datetime fields previously listed as `CAST` expressions ([#92](https://github.com/OHDSI/DataQualityDashboard/issues/92)). |
 | 1.4 | Removed double quotes around the column name in the existence query ([#219](https://github.com/OHDSI/DataQualityDashboard/issues/219)). |
-| 2.0.0 | Skipped `NOTE_NLP.offset` in CDM 5.2 and 5.3. Classified missing-column SQL errors as Error ([#219](https://github.com/OHDSI/DataQualityDashboard/issues/219), [PR #354](https://github.com/OHDSI/DataQualityDashboard/pull/354)). |
-| 2.1.0 | Skipped `NOTE_NLP.offset` in CDM 5.4 ([#408](https://github.com/OHDSI/DataQualityDashboard/issues/408)). |
-| 2.2.0 | Added all seven `DEATH` fields for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
-| 2.7.0 | Marked a missing column as Failed and a column in a missing table as Not Applicable ([#569](https://github.com/OHDSI/DataQualityDashboard/issues/569), [#597](https://github.com/OHDSI/DataQualityDashboard/issues/597)). |
+| 2.0 | Skipped `NOTE_NLP.offset` in CDM 5.2 and 5.3. Classified missing-column SQL errors as Error ([#219](https://github.com/OHDSI/DataQualityDashboard/issues/219), [PR #354](https://github.com/OHDSI/DataQualityDashboard/pull/354)). |
+| 2.1 | Skipped `NOTE_NLP.offset` in CDM 5.4 ([#408](https://github.com/OHDSI/DataQualityDashboard/issues/408)). |
+| 2.2 | Added all seven `DEATH` fields for CDM 5.2 and 5.3 ([#312](https://github.com/OHDSI/DataQualityDashboard/issues/312)). |
+| 2.7 | Marked a missing column as Failed and a column in a missing table as Not Applicable ([#569](https://github.com/OHDSI/DataQualityDashboard/issues/569), [#597](https://github.com/OHDSI/DataQualityDashboard/issues/597)). |
