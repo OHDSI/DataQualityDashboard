@@ -1,9 +1,7 @@
 library(testthat)
 
-test_that("listDqChecks works", {
-  checks <- listDqChecks()
-  expect_equal(length(checks), 4)
-  expect_true(all(sapply(checks, is.data.frame)))
+test_that("listDqChecks defaults to CDM v5.3", {
+  expect_equal(listDqChecks(), listDqChecks(cdmVersion = "5.3"))
 })
 
 test_that("listDqChecks works for all supported CDM versions", {
