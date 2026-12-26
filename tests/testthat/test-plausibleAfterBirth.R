@@ -1,6 +1,6 @@
 library(testthat)
 
-test_that("plausibleAfterBirth allows events on same day as birth (issue #561)", {
+test_that("plausibleAfterBirth flags visits before birth but allows the exact birth time (issue #561)", {
   testthat::skip_if_not_installed("Eunomia")
   outputFolder <- tempfile("dqd_")
   on.exit(unlink(outputFolder, recursive = TRUE))
@@ -8,11 +8,12 @@ test_that("plausibleAfterBirth allows events on same day as birth (issue #561)",
   connection <- DatabaseConnector::connect(connectionDetailsPlausibleAfterBirth)
   on.exit(DatabaseConnector::disconnect(connection), add = TRUE)
 
-  # Set up test data: person with birth_datetime and visit on same day
+  # The SQLite translation of CAST(... AS DATE) parses compact YYYYMMDD values.
+  # The visit starts before birth and ends at the exact birth time.
   DatabaseConnector::executeSql(connection, "
     -- Update person 1 to have a specific birth_datetime
     UPDATE person
-    SET birth_datetime = '1990-01-15 10:00:00'
+    SET birth_datetime = '19900115 10:00:00'
     WHERE person_id = 1;
   ")
 
@@ -23,7 +24,7 @@ test_that("plausibleAfterBirth allows events on same day as birth (issue #561)",
     INSERT INTO visit_occurrence
     (visit_occurrence_id, person_id, visit_concept_id, visit_start_date, visit_start_datetime, visit_end_date, visit_end_datetime, visit_type_concept_id)
     VALUES
-    (1, 1, 9201, '1990-01-15', '1990-01-15 10:00:00', '1990-01-15', '1990-01-15 10:00:00', 44818517);
+    (1, 1, 9201, '19900114', '19900114 10:00:00', '19900115', '19900115 10:00:00', 44818517);
   ")
 
   # Run the plausibleAfterBirth check
@@ -45,24 +46,9 @@ test_that("plausibleAfterBirth allows events on same day as birth (issue #561)",
     }
   )
 
-  # Get results for visit_occurrence.visit_start_date
-  r <- results$CheckResults[results$CheckResults$checkName == "plausibleAfterBirth" &
-    results$CheckResults$cdmTableName == "VISIT_OCCURRENCE" &
-    results$CheckResults$cdmFieldName == "VISIT_START_DATE", ]
+  visits <- results$CheckResults[results$CheckResults$checkName == "plausibleAfterBirth" &
+    results$CheckResults$cdmTableName == "VISIT_OCCURRENCE", ]
 
-  # Debug: check what columns exist
-  cat("Available columns in CheckResults:\n")
-  print(colnames(results$CheckResults))
-
-  # Debug: check all plausibleAfterBirth results
-  cat("\nAll plausibleAfterBirth results:\n")
-  print(results$CheckResults[results$CheckResults$checkName == "plausibleAfterBirth", ])
-
-  # Debug: check all results for visit_occurrence
-  cat("\nAll results for visit_occurrence:\n")
-  visitResults <- results$CheckResults[grepl("visit", tolower(results$CheckResults$cdmTableName)), ]
-  print(visitResults)
-
-  # Should have 0 violations (event on same day as birth should be allowed)
-  expect_equal(r$numViolatedRows, 0)
+  expect_equal(visits$numViolatedRows[visits$cdmFieldName == "VISIT_START_DATETIME"], 1)
+  expect_equal(visits$numViolatedRows[visits$cdmFieldName == "VISIT_END_DATETIME"], 0)
 })

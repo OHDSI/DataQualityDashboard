@@ -111,3 +111,24 @@ test_that("evaluateThresholds handles non-missing table/field errors correctly",
   expect_equal(result$isError, 1)
   expect_equal(result$failed, 0)
 })
+
+test_that("a positive percentage threshold fails only when exceeded", {
+  checkResults <- data.frame(
+    checkName = "measurePersonCompleteness",
+    checkLevel = "TABLE",
+    cdmTableName = c("VISIT_OCCURRENCE", "OBSERVATION_PERIOD", "DEVICE_EXPOSURE"),
+    error = NA_character_,
+    numDenominatorRows = 100,
+    numViolatedRows = c(4, 5, 6),
+    pctViolatedRows = c(0.04, 0.05, 0.06)
+  )
+  tableChecks <- data.frame(
+    cdmTableName = checkResults$cdmTableName,
+    measurePersonCompletenessThreshold = 5,
+    measurePersonCompletenessNotes = NA_character_
+  )
+
+  result <- DataQualityDashboard:::.evaluateThresholds(checkResults, tableChecks, data.frame(), data.frame())
+  expect_equal(result$failed, c(0, 0, 1))
+  expect_equal(result$passed, c(1, 1, 0))
+})
