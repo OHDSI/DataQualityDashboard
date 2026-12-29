@@ -31,4 +31,24 @@ test_that("Execute reEvaluateThresholds on Synthea/Eunomia", {
   )
 
   expect_type(results2, "list")
+
+  conceptChecks <- read.csv(
+    system.file("csv", "OMOP_CDM_Concept_Level.csv", package = "DataQualityDashboard"),
+    stringsAsFactors = FALSE
+  )
+  unitRow <- conceptChecks[1, ]
+  unitRow$unitConceptId <- 8840
+  conceptCheckThresholdLoc <- tempfile(fileext = ".csv")
+  on.exit(unlink(conceptCheckThresholdLoc), add = TRUE)
+  write.csv(rbind(conceptChecks, unitRow), conceptCheckThresholdLoc, row.names = FALSE, na = "")
+
+  expect_error(
+    reEvaluateThresholds(
+      jsonFilePath = jsonPath,
+      outputFolder = outputFolder,
+      outputFile = "reEvaluated2.txt",
+      conceptCheckThresholdLoc = conceptCheckThresholdLoc
+    ),
+    regexp = "^The concept level threshold file has more than one row"
+  )
 })

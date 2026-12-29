@@ -65,6 +65,7 @@ reEvaluateThresholds <- function(jsonFilePath,
   fieldChecks <- .readThresholdFile(fieldCheckThresholdLoc, defaultLoc = sprintf("OMOP_CDMv%s_Field_Level.csv", cdmVersion))
   fieldChecks$cdmFieldName <- toupper(fieldChecks$cdmFieldName) # Uppercase in results, lowercase in threshold files
   conceptChecks <- .readThresholdFile(conceptCheckThresholdLoc, defaultLoc = "OMOP_CDM_Concept_Level.csv")
+  .stopIfDuplicateConcepts(conceptChecks)
   conceptChecks$cdmFieldName <- toupper(conceptChecks$cdmFieldName)
 
   newCheckResults <- .evaluateThresholds(

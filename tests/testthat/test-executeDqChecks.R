@@ -491,6 +491,37 @@ test_that("A clear error is raised when no checks are selected", {
   )
 })
 
+test_that("A clear error is raised when the concept level threshold file has duplicate concepts", {
+  testthat::skip_if_not_installed("Eunomia")
+  outputFolder <- tempfile("dqd_")
+  on.exit(unlink(outputFolder, recursive = TRUE))
+
+  conceptChecks <- read.csv(
+    system.file("csv", "OMOP_CDM_Concept_Level.csv", package = "DataQualityDashboard"),
+    stringsAsFactors = FALSE
+  )
+  unitRow <- conceptChecks[1, ]
+  unitRow$unitConceptId <- 8840
+  conceptCheckThresholdLoc <- tempfile(fileext = ".csv")
+  on.exit(unlink(conceptCheckThresholdLoc), add = TRUE)
+  write.csv(rbind(conceptChecks, unitRow), conceptCheckThresholdLoc, row.names = FALSE, na = "")
+
+  expect_error(
+    executeDqChecks(
+      connectionDetails = connectionDetailsEunomia,
+      cdmDatabaseSchema = cdmDatabaseSchemaEunomia,
+      resultsDatabaseSchema = resultsDatabaseSchemaEunomia,
+      cdmSourceName = "Eunomia",
+      cdmVersion = "5.3",
+      checkLevels = "CONCEPT",
+      outputFolder = outputFolder,
+      writeToTable = FALSE,
+      conceptCheckThresholdLoc = conceptCheckThresholdLoc
+    ),
+    regexp = "^The concept level threshold file has more than one row"
+  )
+})
+
 test_that("The vocabulary tables added in CDM v5.5 are excluded by default", {
   defaultExclusions <- eval(formals(executeDqChecks)$tablesToExclude)
   expect_true(all(
