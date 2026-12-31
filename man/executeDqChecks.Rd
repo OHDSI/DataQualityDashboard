@@ -10,6 +10,7 @@ executeDqChecks(
   resultsDatabaseSchema,
   vocabDatabaseSchema = cdmDatabaseSchema,
   cdmSourceName,
+  checkConfig = createDqCheckConfig(),
   numThreads = 1,
   sqlOnly = FALSE,
   sqlOnlyUnionCount = 1,
@@ -21,19 +22,10 @@ executeDqChecks(
   writeTableName = "dqdashboard_results",
   writeToCsv = FALSE,
   csvFile = "",
-  checkLevels = c("TABLE", "FIELD", "CONCEPT"),
-  checkNames = c(),
-  checkSeverity = c("fatal", "convention", "characterization"),
   cohortDefinitionId = c(),
   cohortDatabaseSchema = resultsDatabaseSchema,
   cohortTableName = "cohort",
-  tablesToExclude = c("CONCEPT", "VOCABULARY", "CONCEPT_ANCESTOR",
-    "CONCEPT_RELATIONSHIP", "CONCEPT_CLASS", "CONCEPT_SYNONYM", "RELATIONSHIP", "DOMAIN",
-    "DRUG_STRENGTH", "PACK_CONTENT", "CONCEPT_METADATA", "CONCEPT_RELATIONSHIP_METADATA"),
-  cdmVersion = "5.3",
-  tableCheckThresholdLoc = "default",
-  fieldCheckThresholdLoc = "default",
-  conceptCheckThresholdLoc = "default"
+  ...
 )
 }
 \arguments{
@@ -46,6 +38,8 @@ executeDqChecks(
 \item{vocabDatabaseSchema}{The fully qualified database name of the vocabulary schema (default is to set it as the cdmDatabaseSchema)}
 
 \item{cdmSourceName}{The name of the CDM data source}
+
+\item{checkConfig}{A DQ check configuration created by \code{\link{createDqCheckConfig}()}.}
 
 \item{numThreads}{The number of concurrent threads to use to execute the queries}
 
@@ -69,12 +63,6 @@ executeDqChecks(
 
 \item{csvFile}{(OPTIONAL) CSV file to write results}
 
-\item{checkLevels}{Choose which DQ check levels to execute. Default is all 3 (TABLE, FIELD, CONCEPT)}
-
-\item{checkNames}{(OPTIONAL) Choose which check names to execute. Names can be found in inst/csv/OMOP_CDM_Check_Descriptions.csv. Note that "cdmTable", "cdmField" and "measureValueCompleteness" are always executed.}
-
-\item{checkSeverity}{Choose which DQ check severity levels to execute. Default is all 3 (fatal, convention, characterization)}
-
 \item{cohortDefinitionId}{The cohort definition id for the cohort you wish to run the DQD on. The package assumes a standard OHDSI cohort table
 with the fields cohort_definition_id and subject_id.}
 
@@ -82,16 +70,8 @@ with the fields cohort_definition_id and subject_id.}
 
 \item{cohortTableName}{The name of the cohort table. Defaults to `cohort`.}
 
-\item{tablesToExclude}{(OPTIONAL) Choose which CDM tables to exclude from the execution. By default the vocabulary tables are excluded, including the
-CONCEPT_METADATA, CONCEPT_RELATIONSHIP_METADATA, and PACK_CONTENT tables added in CDM v5.5.}
-
-\item{cdmVersion}{The CDM version to target for the data source. Options are "5.3", "5.4", or "5.5". By default, "5.3" is used.}
-
-\item{tableCheckThresholdLoc}{The location of the threshold file for evaluating the table checks. If not specified the default thresholds will be applied.}
-
-\item{fieldCheckThresholdLoc}{The location of the threshold file for evaluating the field checks. If not specified the default thresholds will be applied.}
-
-\item{conceptCheckThresholdLoc}{The location of the threshold file for evaluating the concept checks. If not specified the default thresholds will be applied.}
+\item{...}{Deprecated check configuration arguments passed
+to \code{\link{createDqCheckConfig}()}.}
 }
 \value{
 A list object of results
