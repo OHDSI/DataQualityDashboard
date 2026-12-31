@@ -26,6 +26,7 @@ The CDM documentation columns in the v5.3, v5.4, and v5.5 threshold files have b
 
 - `executeDqChecks` now stops with a clear error before running any check when the selected options leave no checks to run (e.g. when `tablesToExclude` excludes every table a requested check runs on). Previously it ran the checks and then failed with the cryptic error `replacement has 1 row, data has 0`
 - `executeDqChecks` and `reEvaluateThresholds` now stop at the start with a clear error when the concept level threshold file has more than one row for the same `cdmTableName`, `cdmFieldName` and `conceptId`. Previously such a file could stop `executeDqChecks` after all checks had executed, with the error `replacement has 2 rows, data has 1`. The concept level files of earlier releases, such as 2.9.1, have unit-specific rows for 4 OBSERVATION concepts that only removed checks use. Delete those rows from a custom file that is based on them
+- `executeDqChecks` no longer stops with `Duplicate table names in emptyTables` when a `measureValueCompleteness` check errors, for example on a field the database lacks (a CDM v5.4 database checked as v5.3). The errored check has no denominator; it is now left out when deciding whether its table is empty. In v2.8.6 and earlier the same case returned every check of that table twice
 
 # DataQualityDashboard 2.8.9 <small class="text-muted">2026-05-17</small>
 This release contains fixes to testthat to comply with CRAN policies.
