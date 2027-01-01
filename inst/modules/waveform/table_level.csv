@@ -1,0 +1,5 @@
+cdmTableName,schema,isRequired,runForCohort,measurePersonCompleteness,waveformNumOfFilesMatch,waveformNumOfFilesMatchThreshold,waveformNumOfFilesMatchNotes,waveformFileWithinOccurrence,waveformFileWithinOccurrenceThreshold,waveformFileWithinOccurrenceNotes,waveformInheritedKeysMatch,waveformInheritedKeysMatchThreshold,waveformInheritedKeysMatchNotes,waveformTargetUriUnique,waveformTargetUriUniqueThreshold,waveformTargetUriUniqueNotes,waveformValuePopulated,waveformValuePopulatedThreshold,waveformValuePopulatedNotes
+WAVEFORM_OCCURRENCE,CDM,No,Yes,,Yes,0,num_of_files is populated after registry ingestion; re-run the count step if this fails.,,,,,,,,,,,,
+WAVEFORM_REGISTRY,CDM,No,Yes,,,,,Yes,0,Files may legitimately extend past the acquisition window for some devices; raise the threshold if so.,Yes,0,,Yes,0,,,,
+WAVEFORM_CHANNEL_METADATA,CDM,No,No,,,,,,,,,,,,,,Yes,0,
+WAVEFORM_FEATURE,CDM,No,No,,,,,,,,,,,,,,Yes,0,

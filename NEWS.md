@@ -22,6 +22,12 @@ The CDM documentation columns in the v5.3, v5.4, and v5.5 threshold files have b
 - v5.4 results are unchanged; the consolidated file is identical to the previous v5.4 file
 - For v5.3, unit concepts 8784 and 8785 have been removed from `plausibleUnitConceptIds` for concept 3019550 (Sodium [Moles/volume] in Serum or Plasma). These are cell count units and are not plausible for a molar concentration measurement; they had been added to the v5.3 file in error and were never present in the v5.4 file
 
+### Custom modules
+
+**`executeDqChecks` has a new `modulePaths` argument for adding checks without modifying the package.** A module is a folder with its own check descriptions, threshold files and SQL templates. It can run the packaged checks on tables the CDM does not define, and add new check types. `listDqChecks` and `reEvaluateThresholds` accept the same argument. Two example modules are bundled in `inst/modules`: `waveform` ([Waveform extension tables](https://ohdsi.github.io/WaveformWG/)) and `gis` ([GIS extension tables](https://ohdsi.github.io/GIS/)). See the new [Custom Modules](https://ohdsi.github.io/DataQualityDashboard/articles/CustomModules.html) article. Modules can live in their own repository or R package (files in `inst/csv` and `inst/sql`, optional `module.json` with name and version) and be referred to by path or installed package name. A module check whose name already exists is skipped with a warning. Existing runs are unaffected: no module is used unless `modulePaths` is given.
+
+The `isForeignKey` check can now reference any table in the CDM schema. It was previously limited to a fixed list of tables, so a foreign key to, for example, `MEASUREMENT` produced invalid SQL.
+
 ### Bugfixes
 
 - `plausibleUnitConceptIds` no longer accepts units that cannot express the measurand: picogram for MCHC [Mass/volume] (3009744), international unit per liter for Urate [Mass/volume] (3037556), and international unit per liter and millimole per mole for Hemoglobin A1c [Mass/volume] (3034639). Micromole per liter is now accepted for Urate [Mass/volume] (#725)

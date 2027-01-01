@@ -23,13 +23,14 @@
 #' @param tableCheckThresholdLoc    The location of the threshold file for evaluating the table checks. If not specified the default thresholds will be applied.
 #' @param fieldCheckThresholdLoc    The location of the threshold file for evaluating the field checks. If not specified the default thresholds will be applied.
 #' @param conceptCheckThresholdLoc  The location of the threshold file for evaluating the concept checks. If not specified the default thresholds will be applied.
+#' @param modulePaths               (OPTIONAL) Paths to module directories (or names of bundled modules) whose checks should be included in the list. See \code{vignette("CustomModules")}.
 #'
 #' @return A list containing check descriptions, table checks, field checks, and concept checks
 #'
 #' @importFrom readr read_csv local_edition
 #'
 #' @export
-listDqChecks <- function(cdmVersion = "5.3", tableCheckThresholdLoc = "default", fieldCheckThresholdLoc = "default", conceptCheckThresholdLoc = "default") {
+listDqChecks <- function(cdmVersion = "5.3", tableCheckThresholdLoc = "default", fieldCheckThresholdLoc = "default", conceptCheckThresholdLoc = "default", modulePaths = c()) {
   # temporary patch to work around vroom 1.6.4 bug
   readr::local_edition(1)
 
@@ -57,6 +58,13 @@ listDqChecks <- function(cdmVersion = "5.3", tableCheckThresholdLoc = "default",
     checkThresholdLoc = conceptCheckThresholdLoc,
     defaultLoc = "OMOP_CDM_Concept_Level.csv"
   )
+
+  if (length(modulePaths) > 0) {
+    withModules <- .applyModules(
+      modulePaths, dqChecks$checkDescriptions, dqChecks$tableChecks, dqChecks$fieldChecks, dqChecks$conceptChecks
+    )
+    dqChecks[names(withModules)] <- withModules
+  }
 
   return(dqChecks)
 }

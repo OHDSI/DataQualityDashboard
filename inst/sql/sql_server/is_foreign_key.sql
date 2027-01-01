@@ -42,7 +42,7 @@ FROM (
             LEFT JOIN 
                 {'@fkTableName' IN ('CONCEPT','DOMAIN','CONCEPT_CLASS','VOCABULARY','RELATIONSHIP')}?{@vocabDatabaseSchema.@fkTableName fkTable}
                 {'@fkTableName' == 'COHORT'}?{@cohortDatabaseSchema.@fkTableName fkTable}
-                {'@fkTableName' IN ('LOCATION','PERSON','PROVIDER','VISIT_DETAIL','VISIT_OCCURRENCE','PAYER_PLAN_PERIOD','NOTE','CARE_SITE','EPISODE')}?{@cdmDatabaseSchema.@fkTableName fkTable} 
+                {!('@fkTableName' IN ('CONCEPT','DOMAIN','CONCEPT_CLASS','VOCABULARY','RELATIONSHIP','COHORT'))}?{@cdmDatabaseSchema.@fkTableName fkTable}
                 ON cdmTable.@cdmFieldName = fkTable.@fkFieldName
         WHERE fkTable.@fkFieldName IS NULL 
             AND cdmTable.@cdmFieldName IS NOT NULL
