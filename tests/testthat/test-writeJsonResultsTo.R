@@ -28,7 +28,8 @@ test_that("Write JSON results", {
     jsonPath = jsonPath,
     csvPath = csvPath
   )
-  expect_true(file.exists(csvPath))
+  exported <- read.csv(csvPath)
+  expect_equal(sort(exported$checkId), sort(results$CheckResults$checkId))
 
   # Test default behavior (3 separate tables with deprecation warning)
   expect_warning(
