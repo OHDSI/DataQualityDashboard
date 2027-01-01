@@ -26,14 +26,52 @@
 .summarizeResults <- function(checkResults) {
   countTotal <- nrow(checkResults)
 
-  countThresholdFailed <- nrow(checkResults[checkResults$failed == 1 &
-    is.na(checkResults$error), ])
+  # Classify each check into exactly one mutually exclusive status, so the
+  # four counts below always sum to countTotal. A missing table/field on a
+  # cdmTable/cdmField check is scored failed = 1, isError = 0 by
+  # .evaluateThresholds(), so it lands in thresholdFailed only and is not
+  # double-counted as an error.
+  notApplicable <- if ("notApplicable" %in% colnames(checkResults)) {
+    checkResults$notApplicable
+  } else {
+    rep(0, countTotal)
+  }
+  isErrorColumn <- if ("isError" %in% colnames(checkResults)) {
+    checkResults$isError
+  } else {
+    rep(0, countTotal)
+  }
+  failed <- if ("failed" %in% colnames(checkResults)) {
+    checkResults$failed
+  } else {
+    rep(0, countTotal)
+  }
 
-  countErrorFailed <- nrow(checkResults[!is.na(checkResults$error), ])
+  isNotApplicable <- notApplicable %in% 1
+  isError <- !isNotApplicable & isErrorColumn %in% 1
+  isThresholdFailed <- !isNotApplicable & !isError & failed %in% 1
+  isPassed <- !isNotApplicable & !isError & !isThresholdFailed
 
-  countOverallFailed <- nrow(checkResults[checkResults$failed == 1, ])
+  countPassed <- sum(isPassed)
+  countThresholdFailed <- sum(isThresholdFailed)
+  countErrorFailed <- sum(isError)
+  countNotApplicable <- sum(isNotApplicable)
+  countOverallFailed <- countThresholdFailed + countErrorFailed
 
-  countPassed <- countTotal - countOverallFailed
+  # Only checks that completed threshold evaluation (passed or threshold
+  # failure) belong in the percentPassed/percentFailed denominator. Errored
+  # and not-applicable checks were never evaluated against a threshold.
+  countEvaluated <- countPassed + countThresholdFailed
+  percentPassed <- if (countEvaluated > 0) {
+    round(countPassed / countEvaluated * 100, 2)
+  } else {
+    NA_real_
+  }
+  percentFailed <- if (countEvaluated > 0) {
+    round(countThresholdFailed / countEvaluated * 100, 2)
+  } else {
+    NA_real_
+  }
 
   countTotalPlausibility <- nrow(checkResults[checkResults$category == "Plausibility", ])
 
@@ -64,9 +102,10 @@
     countPassed = countPassed,
     countErrorFailed = countErrorFailed,
     countThresholdFailed = countThresholdFailed,
+    countNotApplicable = countNotApplicable,
     countOverallFailed = countOverallFailed,
-    percentPassed = round(countPassed / (countPassed + countOverallFailed) * 100, 2),
-    percentFailed = round(countOverallFailed / (countPassed + countOverallFailed) * 100, 2),
+    percentPassed = percentPassed,
+    percentFailed = percentFailed,
     countTotalPlausibility = countTotalPlausibility,
     countTotalConformance = countTotalConformance,
     countTotalCompleteness = countTotalCompleteness,
